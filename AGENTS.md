@@ -49,7 +49,16 @@ Whenever markup, visuals, or layouts change:
 1. Visually inspect `report/og-vs-x*.png` and the rendered Small (`amazon_kindle_2024`), Medium (`og_png`), and Large (`v2` TRMNL X) PNGs in `report/images/` to confirm zero clipping, crisp dark-mode SVG inversion (`image--adaptive`), and balanced proportions across all 4 views.
 2. Refresh the preview screenshots in `assets/demo/` (covering **Small**, **Medium / TRMNL OG**, and **Large / TRMNL X** views) from `report/images/` and ensure `README.md` displays the latest previews.
 
-## 4. Non-Negotiable Rules
+## 4. Live Polling, Local Preview & TRMNL Sync
+
+- **Live polling (`./bin/trmnlp serve`)**: Fetches `polling_url` (`https://hossain-khan.github.io/trmnl-kids-worksheet/data/content-bank.json`, published from `data/content-bank.json` by `.github/workflows/pages.yml`), runs `src/transform.js` in Node 24, and serves a live preview at `http://localhost:4567`.
+- **Offline tests (`./bin/trmnlp test`)**: Mocks `polling_url` using the local `data/content-bank.json` file (plus API-failure fallback cases) so tests are deterministic and work offline.
+- **Syncing with TRMNL (`login` / `push` / `pull`)**:
+  - `./bin/trmnlp login` stores the user's TRMNL API key locally (`~/.config/trmnlp/config.yml`; CI uses `TRMNL_API_KEY`).
+  - `./bin/trmnlp push` uploads `src/settings.yml`, `src/transform.js`, and `src/*.liquid` to TRMNL. Ensure `src/settings.yml` contains `id:` (populated by `trmnlp pull` / `trmnlp clone`) so pushes update the existing plugin rather than creating duplicates.
+  - Note that `./bin/trmnlp pull` overwrites `src/settings.yml` with remote settings — always review `git diff` after pulling.
+
+## 5. Non-Negotiable Rules
 
 1. **NO `<style>` blocks or inline `style="..."` attributes** (use Framework 3.4 classes only).
 2. **NO emojis** anywhere in Liquid markup, `src/transform.js`, or `data/content-bank.json`.
