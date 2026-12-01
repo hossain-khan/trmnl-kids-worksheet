@@ -20,7 +20,7 @@
     {% if featured.prompt.size > 45 %}
     <span class="title title--small md:title--base lg:title--xlarge" data-clamp="5">{{ featured.prompt }}</span>
     {% else %}
-    <span class="title title--small md:title--large lg:title--xxlarge" data-clamp="2">{{ featured.prompt }}</span>
+    <span class="title title--small md:title--large lg:title--xxlarge" data-clamp="2" data-clamp-lg-portrait="3">{{ featured.prompt }}</span>
     {% endif %}
 
     {% if featured.equation and featured.equation != "" %}
