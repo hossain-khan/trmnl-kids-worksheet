@@ -18,7 +18,10 @@ custom_fields:
   name: About This Plugin
   field_type: author_bio
   category: education,life
-  description: A calm, screen-free Montessori-style math worksheet for Kindergarten through Grade 2 kids, featuring crisp visual puzzles, quick warm-up problems, and daily fun math facts.
+  description: |-
+    A calm, screen-free Montessori-style math worksheet for Kindergarten through Grade 2 kids, featuring crisp visual puzzles, quick warm-up problems, and daily fun math facts.
+
+    Tip: Schedule the plugin to show one hour before kids leave for school to minimize its screen time on your TRMNL.
   github_url: https://github.com/hossain-khan/trmnl-kids-worksheet
   learn_more_url: https://hossain-khan.github.io/trmnl-kids-worksheet/
 - keyname: grade_level
