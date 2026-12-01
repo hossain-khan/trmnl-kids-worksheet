@@ -1,82 +1,69 @@
-# ============================================================================
-# TRMNL Plugin Configuration — Kids Math Worksheet (src/settings.yml)
-# ============================================================================
 ---
-name: Kids Math Worksheet
-description: Daily K-2 math puzzles & fun facts
-recipe_overview: |
-  Kids Math Worksheet turns your TRMNL ePaper display into a calm, screen-free math board for children in Kindergarten through Grade 2 (ages 5 to 8). Place your display on the kitchen counter, breakfast table, or homework desk to spark quick, joyful daily math conversations without handing your child a distracting tablet.
-
-  Every refresh presents a featured visual or word challenge paired with crisp line-art learning aids — including ten-frames, counting shape groups, analog clocks, number lines, dot arrays, and number bonds — alongside quick mental math warm-up problems and a daily fun math fact.
-
-  Parents can tailor the worksheet by grade level (Kindergarten, Grade 1, Grade 2, or K-2 Mix), focus on specific skills like telling time or addition and subtraction, personalize the header with their child's name, and optionally reveal a subtle answer key for independent self-checking.
-
-framework_version: latest
 strategy: polling
-refresh_interval: 60
-polling_url: "https://hossain-khan.github.io/trmnl-kids-worksheet/data/content-bank.json"
-polling_verb: get
-polling_headers: ""
-polling_body: ""
-serverless_language: node
 no_screen_padding: 'no'
 dark_mode: 'no'
-
+static_data: ''
+polling_verb: get
+framework_version: latest
+serverless_language: node
+refresh_interval_floor: ''
+polling_url: https://hossain-khan.github.io/trmnl-kids-worksheet/data/content-bank.json
+polling_headers:
+polling_body:
+id: 557094
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
 custom_fields:
-  - keyname: about
-    name: About This Plugin
-    field_type: author_bio
-    category: education,family
-    description: >-
-      A calm, screen-free Montessori-style math worksheet for Kindergarten through Grade 2 kids,
-      featuring crisp visual puzzles, quick warm-up problems, and daily fun math facts.
-    github_url: https://github.com/hossain-khan/trmnl-kids-worksheet
-    learn_more_url: https://hossain-khan.github.io/trmnl-kids-worksheet/
-
-  - keyname: grade_level
-    field_type: select
-    name: Grade Level
-    description: Choose your child's current grade or blend all K-2 skills
-    options:
-      - Kindergarten: k
-      - Grade 1: g1
-      - Grade 2: g2
-      - K-2 Mix: mixed
-    default: g1
-    optional: true
-
-  - keyname: focus_topics
-    field_type: select
-    multiple: true
-    name: Focus Topics
-    description: Pick specific skills to practice, or leave blank for a balanced mix
-    options:
-      - Counting & Visuals: counting
-      - Addition & Subtraction: add_sub
-      - Patterns & Logic: patterns
-      - Telling Time: time
-      - Word Problems: word_problems
-      - Shapes & Comparing: shapes
-    optional: true
-
-  - keyname: show_fun_fact
-    field_type: boolean
-    name: Show Daily Fun Math Fact
-    description: Display a kid-friendly math fact at the bottom of the Full view
-    default: true
-    optional: true
-
-  - keyname: show_answers
-    field_type: boolean
-    name: Show Subtle Answer Key
-    description: Show a compact answer strip at the bottom corner for self-checking
-    default: false
-    optional: true
-
-  - keyname: child_name
-    field_type: string
-    name: Child's Name
-    description: Optional name shown in the title bar (e.g. Maya's Math Board)
-    placeholder: Maya
-    maxlength: 24
-    optional: true
+- keyname: about
+  name: About This Plugin
+  field_type: author_bio
+  category: education,life
+  description: A calm, screen-free Montessori-style math worksheet for Kindergarten through Grade 2 kids, featuring crisp visual puzzles, quick warm-up problems, and daily fun math facts.
+  github_url: https://github.com/hossain-khan/trmnl-kids-worksheet
+  learn_more_url: https://hossain-khan.github.io/trmnl-kids-worksheet/
+- keyname: grade_level
+  field_type: select
+  name: Grade Level
+  description: Choose your child's current grade or blend all K-2 skills
+  options:
+  - Kindergarten: k
+  - Grade 1: g1
+  - Grade 2: g2
+  - K-2 Mix: mixed
+  default: g1
+  optional: true
+- keyname: focus_topics
+  field_type: select
+  multiple: true
+  name: Focus Topics
+  description: Pick specific skills to practice, or leave blank for a balanced mix
+  options:
+  - Counting & Visuals: counting
+  - Addition & Subtraction: add_sub
+  - Patterns & Logic: patterns
+  - Telling Time: time
+  - Word Problems: word_problems
+  - Shapes & Comparing: shapes
+  optional: true
+- keyname: show_fun_fact
+  field_type: boolean
+  name: Show Daily Fun Math Fact
+  description: Display a kid-friendly math fact at the bottom of the Full view
+  default: true
+  optional: true
+- keyname: show_answers
+  field_type: boolean
+  name: Show Subtle Answer Key
+  description: Show a compact answer strip at the bottom corner for self-checking
+  default: false
+  optional: true
+- keyname: child_name
+  field_type: string
+  name: Child's Name
+  description: Optional name shown in the title bar (e.g. Maya's Math Board)
+  placeholder: Maya
+  maxlength: 24
+  optional: true
+name: Kids Math Worksheet
+description: Daily K-2 math puzzles & fun facts
+refresh_interval: 60
