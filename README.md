@@ -151,11 +151,14 @@ Run `node --test tests/correctness.test.cjs` to verify the bounded question gene
 ```text
 trmnl-kids-worksheet/
 ├── docs/
-│   └── PRD.md                      # Detailed Product Requirements Document & curriculum spec
+│   ├── PRD.md                      # Detailed Product Requirements Document & curriculum spec
+│   └── CORRECTNESS.md              # Content & solver correctness contract
 ├── data/
-│   └── content-bank.json           # Curated K-2 fun math facts & word problem bank
+│   └── content-bank.json           # Curated K-2 fun math facts & word problem bank (v2)
 ├── assets/
-│   └── demo/                       # Rendered Small, Medium (OG), and Large (TRMNL X) previews
+│   ├── icon.svg                    # 512×512 vector app icon for publishing
+│   ├── icon.png                    # 512×512 raster app icon for publishing
+│   └── demo/                       # Rendered Small, Medium (OG), Large (TRMNL X), and topics/ previews
 ├── src/
 │   ├── settings.yml                # TRMNL plugin settings & custom_fields schema
 │   ├── transform.js                # Node 24 serverless generator (problems + inline SVGs + fallback)
@@ -165,7 +168,9 @@ trmnl-kids-worksheet/
 │   ├── half_vertical.liquid        # Stacked column card (sm / md / lg)
 │   └── quadrant.liquid             # Single featured flashcard (sm / md / lg)
 ├── tests/
-│   └── plugin_spec.rb              # RSpec headless browser & transform unit tests
+│   ├── plugin_spec.rb              # RSpec headless browser & transform unit tests
+│   ├── correctness.test.cjs        # Node test suite for math solvers, facts & templates
+│   └── fixtures/                   # Reviewed facts & word-problem templates
 ├── bin/trmnlp                      # Official TRMNL CLI wrapper
 └── .trmnlp.yml                     # Local preview settings
 ```
