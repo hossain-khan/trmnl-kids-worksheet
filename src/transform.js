@@ -70,9 +70,21 @@ function pick(rng, list) {
   return list[Math.floor(rng() * list.length)];
 }
 
+function toBase64Utf8(str) {
+  if (typeof Buffer !== "undefined") {
+    return Buffer.from(str, "utf8").toString("base64");
+  }
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
 function toSvgDataUri(svg) {
   const compact = svg.replace(/\s+/g, " ").replace(/>\s+</g, "><").trim();
-  return `data:image/svg+xml;base64,${Buffer.from(compact, "utf8").toString("base64")}`;
+  return `data:image/svg+xml;base64,${toBase64Utf8(compact)}`;
 }
 
 // ============================================================================

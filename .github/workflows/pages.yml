@@ -6,6 +6,7 @@ on:
     paths:
       - "data/**"
       - "docs/index.html"
+      - "src/transform.js"
       - "assets/demo/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -28,8 +29,9 @@ jobs:
         run: python3 -m json.tool data/content-bank.json > /dev/null
       - name: Assemble static site
         run: |
-          mkdir -p _site/data _site/assets/demo
+          mkdir -p _site/data _site/src _site/assets/demo
           cp data/content-bank.json _site/data/content-bank.json
+          cp src/transform.js _site/src/transform.js
           cp docs/index.html _site/index.html
           cp assets/demo/*.png _site/assets/demo/
           touch _site/.nojekyll
