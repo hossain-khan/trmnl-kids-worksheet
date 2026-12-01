@@ -51,9 +51,9 @@
     <span class="index">{{ index }}</span>
   </div>
   <div class="content">
-    <span class="title title--small md:title--base lg:title--xxlarge" data-clamp="1">{{ prompt }}</span>
+    <span class="title title--small md:title--large lg:title--xxlarge" data-clamp="1">{{ prompt }}</span>
     {% if topic and topic != "" %}
-    <span class="label label--small label--gray 1bit:text--black md:label--small lg:label--xlarge">{{ topic }}</span>
+    <span class="label label--small label--gray 1bit:text--black md:label--base lg:label--xlarge">{{ topic }}</span>
     {% endif %}
   </div>
 </div>
@@ -65,7 +65,7 @@
     <span class="index">{{ index }}</span>
   </div>
   <div class="content">
-    <span class="title title--small md:title--small lg:title--xxlarge" data-clamp="1">{{ prompt }}</span>
+    <span class="title title--small md:title--large lg:title--xxlarge" data-clamp="1">{{ prompt }}</span>
   </div>
 </div>
 {% endtemplate %}

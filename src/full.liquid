@@ -12,32 +12,32 @@
     {% comment %} Left 7 columns: Featured Visual / Word Challenge {% endcomment %}
     <div class="col--span-7 flex flex--col flex--center gap--small lg:gap--large text--center">
       <div class="flex flex--row flex--center gap--xsmall lg:gap--small">
-        <span class="label label--primary label--small md:label--base lg:label--xxlarge">{{ featured.topic_label | default: "Challenge" }}</span>
-        <span class="label label--outline label--small md:label--base lg:label--xxlarge">{{ resolved_grade }}</span>
+        <span class="label label--primary label--small md:label--large lg:label--xxlarge">{{ featured.topic_label | default: "Challenge" }}</span>
+        <span class="label label--outline label--small md:label--large lg:label--xxlarge">{{ resolved_grade }}</span>
       </div>
 
       {% if featured.svg_data_uri and featured.svg_data_uri != "" %}
       <div class="flex flex--center py--1 lg:py--2">
         {% if featured.is_wide_visual %}
-        <img class="image image--adaptive h--20 md:h--28 lg:h--64 w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
+        <img class="image image--adaptive h--20 md:h--32 lg:h--64 w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
         {% else %}
-        <img class="image image--adaptive h--24 md:h--32 lg:h--80 w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
+        <img class="image image--adaptive h--24 md:h--40 lg:h--80 w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
         {% endif %}
       </div>
       {% endif %}
 
-      <span class="title title--small md:title--base lg:title--xxlarge" data-clamp="5">
+      <span class="title title--small md:title--large lg:title--xxlarge" data-clamp="5">
         {{ featured.prompt }}
       </span>
 
       {% if featured.equation and featured.equation != "" %}
-      <span class="value value--base md:value--large lg:value--xxxlarge value--tnums" data-fit-value="true">
+      <span class="value value--base md:value--xlarge lg:value--xxxlarge value--tnums" data-fit-value="true">
         {{ featured.equation }}
       </span>
       {% endif %}
 
       {% if featured.hint and featured.hint != "" %}
-      <span class="description md:description--base lg:description--xxlarge" data-clamp="2">
+      <span class="description md:description--large lg:description--xxlarge" data-clamp="2">
         Hint: {{ featured.hint }}
       </span>
       {% endif %}
@@ -45,7 +45,7 @@
 
     {% comment %} Right 5 columns: Quick Warm-Up Problems {% endcomment %}
     <div class="col--span-5 flex flex--col flex--center-y gap--xsmall lg:gap--large">
-      <span class="label label--inverted label--small md:label--base lg:label--xxlarge">QUICK WARM-UPS</span>
+      <span class="label label--inverted label--small md:label--large lg:label--xxlarge">QUICK WARM-UPS</span>
       <div class="flex flex--col gap--xsmall lg:gap--medium w--full">
         {% for item in warmups limit:4 %}
           {% render "warmup_item", index: item.index, prompt: item.prompt, topic: item.topic %}
@@ -57,8 +57,8 @@
   {% if show_fun_fact and fun_fact and fun_fact != "" %}
   <div class="divider"></div>
   <div class="flex flex--row flex--center-y gap--small lg:gap--medium w--full">
-    <span class="label label--success label--small md:label--base lg:label--xxlarge">FACT</span>
-    <span class="description md:description--base lg:description--xxlarge stretch" data-clamp="2">{{ fun_fact }}</span>
+    <span class="label label--success label--small md:label--large lg:label--xxlarge">FACT</span>
+    <span class="description md:description--large lg:description--xxlarge stretch" data-clamp="2">{{ fun_fact }}</span>
   </div>
   {% endif %}
 
