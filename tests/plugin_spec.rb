@@ -11,7 +11,7 @@ RSpec.describe 'Kids Math Worksheet' do
 
   let(:mocks) do
     {
-      'https://raw.githubusercontent.com/hossain-khan/trmnl-kids-worksheet/main/data/content-bank.json' => {
+      'https://hossain-khan.github.io/trmnl-kids-worksheet/data/content-bank.json' => {
         json: content_bank
       }
     }
