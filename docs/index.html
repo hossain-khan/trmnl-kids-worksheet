@@ -669,7 +669,7 @@
                   (f.svg_data_uri ? '<img class="' + imgClass + '" src="' + esc(f.svg_data_uri) + '" alt="' + esc(f.topic_label) + '">' : "") +
                   '<div class="flex flex--col flex--center-y gap--xsmall lg:gap--small stretch">' +
                     '<span class="label label--primary label--small md:label--base lg:label--large">' + esc(f.topic_label || "Challenge") + "</span>" +
-                    '<span class="title title--small md:title--small lg:title--xlarge" data-clamp="2">' + esc(f.prompt) + "</span>" +
+                    (f.prompt.length > 45 ? '<span class="title title--small md:title--base lg:title--large" data-clamp="4">' : '<span class="title title--small md:title--small lg:title--xlarge" data-clamp="2">') + esc(f.prompt) + "</span>" +
                     (f.equation ? '<span class="value value--small md:value--base lg:value--xlarge value--tnums" data-fit-value="true">' + esc(f.equation) + "</span>" : "") +
                   "</div>" +
                 "</div>" +
@@ -691,7 +691,7 @@
               '<div class="flex flex--col flex--center gap--xsmall lg:gap--medium stretch text--center">' +
                 '<span class="label label--primary label--small md:label--base lg:label--xlarge">' + esc(f.topic_label || "Challenge") + "</span>" +
                 (f.svg_data_uri ? '<img class="' + imgClass + '" src="' + esc(f.svg_data_uri) + '" alt="' + esc(f.topic_label) + '">' : "") +
-                '<span class="title title--small md:title--base lg:title--xlarge" data-clamp="2">' + esc(f.prompt) + "</span>" +
+                (f.prompt.length > 45 ? '<span class="title title--small md:title--base lg:title--large" data-clamp="5">' : '<span class="title title--small md:title--base lg:title--xlarge" data-clamp="2">') + esc(f.prompt) + "</span>" +
                 (f.equation ? '<span class="value value--small md:value--large lg:value--xxlarge value--tnums" data-fit-value="true">' + esc(f.equation) + "</span>" : "") +
               "</div>" +
               '<div class="divider"></div>' +
@@ -716,7 +716,7 @@
               (f.equation
                 ? '<span class="value value--small md:value--base lg:value--xxlarge value--tnums" data-fit-value="true">' + esc(f.equation) + "</span>" +
                   '<span class="description md:description--base lg:description--xlarge" data-clamp="1">' + esc(f.prompt) + "</span>"
-                : '<span class="title title--small md:title--small lg:title--xlarge" data-clamp="2">' + esc(f.prompt) + "</span>") +
+                : (f.prompt.length > 45 ? '<span class="title title--small md:title--base lg:title--large" data-clamp="5">' : '<span class="title title--small md:title--small lg:title--xlarge" data-clamp="2">') + esc(f.prompt) + "</span>") +
             "</div>" +
           "</div>" +
           renderTitleBar(resolvedTitle, "")
