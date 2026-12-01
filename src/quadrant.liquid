@@ -23,9 +23,11 @@
     </span>
     <span class="description md:description--base lg:description--xlarge" data-clamp="1">{{ featured.prompt }}</span>
     {% else %}
-    <span class="title title--small md:title--small lg:title--xlarge" data-clamp="2">
-      {{ featured.prompt }}
-    </span>
+    {% if featured.prompt.size > 45 %}
+    <span class="title title--small md:title--base lg:title--large" data-clamp="5">{{ featured.prompt }}</span>
+    {% else %}
+    <span class="title title--small md:title--small lg:title--xlarge" data-clamp="2">{{ featured.prompt }}</span>
+    {% endif %}
     {% endif %}
   </div>
 

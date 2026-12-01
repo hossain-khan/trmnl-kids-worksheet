@@ -17,9 +17,11 @@
       {% endif %}
     {% endif %}
 
-    <span class="title title--small md:title--base lg:title--xlarge" data-clamp="2">
-      {{ featured.prompt }}
-    </span>
+    {% if featured.prompt.size > 45 %}
+    <span class="title title--small md:title--base lg:title--large" data-clamp="5">{{ featured.prompt }}</span>
+    {% else %}
+    <span class="title title--small md:title--base lg:title--xlarge" data-clamp="2">{{ featured.prompt }}</span>
+    {% endif %}
 
     {% if featured.equation and featured.equation != "" %}
     <span class="value value--small md:value--large lg:value--xxlarge value--tnums" data-fit-value="true">

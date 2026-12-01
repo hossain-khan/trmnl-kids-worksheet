@@ -17,7 +17,11 @@
       {% endif %}
       <div class="flex flex--col flex--center-y gap--xsmall lg:gap--small stretch">
         <span class="label label--primary label--small md:label--base lg:label--large">{{ featured.topic_label | default: "Challenge" }}</span>
+        {% if featured.prompt.size > 45 %}
+        <span class="title title--small md:title--base lg:title--large" data-clamp="4">{{ featured.prompt }}</span>
+        {% else %}
         <span class="title title--small md:title--small lg:title--xlarge" data-clamp="2">{{ featured.prompt }}</span>
+        {% endif %}
         {% if featured.equation and featured.equation != "" %}
         <span class="value value--small md:value--base lg:value--xlarge value--tnums" data-fit-value="true">{{ featured.equation }}</span>
         {% endif %}
