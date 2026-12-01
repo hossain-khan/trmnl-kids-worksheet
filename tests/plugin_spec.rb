@@ -127,7 +127,7 @@ RSpec.describe 'Kids Math Worksheet' do
         fields = custom_fields.merge('show_answers' => 'true')
         generated = trmnl.transform(device:, now:, mocks:, custom_fields: fields)
         screen = trmnl.render(view: 'full', device:, now:, mocks:, custom_fields: fields)
-        expect(screen).to have_text("Answers: #{generated.data['answer_summary']}")
+        expect(screen).to have_text("Answers: #{generated.data['answer_summary'].gsub(/\s+/, ' ')}")
         expect(screen).to have_no_cut_text
         expect(screen).to have_no_overflow
       end
