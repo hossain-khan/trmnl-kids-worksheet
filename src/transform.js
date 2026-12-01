@@ -266,6 +266,7 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
           equation: `${filled} + ? = 10`,
           hint: "Count the filled dots and empty squares.",
           svg_data_uri: buildTenFrameSvg(filled),
+          is_wide_visual: true,
           answer: `${filled} dots (${10 - filled} more)`,
         };
       }
@@ -277,6 +278,7 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
         equation: "",
         hint: "Point and count one by one.",
         svg_data_uri: buildCountingShapesSvg(count, shape),
+        is_wide_visual: true,
         answer: String(count),
       };
     }
@@ -288,6 +290,7 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
         equation: `${filled} + ? = 10`,
         hint: "Count the empty boxes.",
         svg_data_uri: buildTenFrameSvg(filled),
+        is_wide_visual: true,
         answer: String(10 - filled),
       };
     }
@@ -299,6 +302,7 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
       equation: `${rows} x ${cols} = ?`,
       hint: `Skip count by ${cols}s!`,
       svg_data_uri: buildDotArraySvg(rows, cols),
+      is_wide_visual: true,
       answer: String(rows * cols),
     };
   }
@@ -318,6 +322,7 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
       equation: "",
       hint: "Short hand = hour, long hand = minutes.",
       svg_data_uri: buildClockSvg(hour, minute),
+      is_wide_visual: false,
       answer: `${hour}:${minStr}`,
     };
   }
@@ -337,6 +342,7 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
       equation: "",
       hint: "Trace each straight edge with your finger.",
       svg_data_uri: buildPolygonSvg(chosen.sides),
+      is_wide_visual: false,
       answer: `${chosen.name} (${chosen.sides})`,
     };
   }
@@ -351,6 +357,7 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
         equation: `${partA} + ? = ${whole}`,
         hint: `Count up from ${partA} to ${whole}.`,
         svg_data_uri: buildNumberBondSvg(whole, partA),
+        is_wide_visual: true,
         answer: String(whole - partA),
       };
     }
@@ -363,6 +370,7 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
         equation: `${start} + ${jump} = ?`,
         hint: `Start at ${start} and hop forward ${jump}.`,
         svg_data_uri: buildNumberLineSvg(start, jump),
+        is_wide_visual: true,
         answer: String(start + jump),
       };
     }
@@ -374,6 +382,7 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
       equation: `${partA} + ? = ${whole}`,
       hint: `Subtract ${partA} from ${whole}.`,
       svg_data_uri: buildNumberBondSvg(whole, partA),
+      is_wide_visual: true,
       answer: String(whole - partA),
     };
   }
@@ -388,6 +397,7 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
       equation: `${seq.join(", ")}, ?`,
       hint: `Each number jumps by +${step}.`,
       svg_data_uri: "",
+      is_wide_visual: false,
       answer: String(start + step * 4),
     };
   }
@@ -403,6 +413,7 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
     equation: "",
     hint: "Listen for clue words like 'in all' or 'left'.",
     svg_data_uri: "",
+    is_wide_visual: false,
     answer: String(wp.answer),
   };
 }

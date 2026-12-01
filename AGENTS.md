@@ -19,25 +19,35 @@ trmnl-kids-worksheet/
 │   ├── settings.yml              # Plugin config, framework_version, polling & custom_fields
 │   ├── transform.js              # Node 24 serverless generator (`run(input)`) + SVG builders
 │   ├── shared.liquid             # Shared variables, title bar SVG icon, reusable partials
-│   ├── full.liquid               # Full view (800×480 OG / 1040×780 X)
-│   ├── half_horizontal.liquid    # Half horizontal banner (800×240)
-│   ├── half_vertical.liquid      # Half vertical card (400×480)
-│   └── quadrant.liquid           # Single featured flashcard (400×240)
+│   ├── full.liquid               # Full view (Small / OG Medium / TRMNL X Large)
+│   ├── half_horizontal.liquid    # Half horizontal banner
+│   ├── half_vertical.liquid      # Half vertical card
+│   └── quadrant.liquid           # Single featured flashcard
 ├── tests/plugin_spec.rb          # RSpec headless browser & transform unit tests
-└── assets/demo/                  # Rendered 1-bit OG preview screenshots
+└── assets/demo/                  # Rendered preview screenshots (Small, Medium/OG, Large/TRMNL X)
 ```
 
-## 3. Mandatory Verification Loop (`./bin/trmnlp`)
+## 3. Mandatory Verification & Preview Update Loop (`./bin/trmnlp`)
 
-After any edit in `src/`, `data/`, or `.trmnlp.yml`, always run:
+After **any** edit in `src/`, `data/`, or `.trmnlp.yml`, always run:
 
 ```bash
 ./bin/trmnlp lint --format json
 ./bin/trmnlp test --report report
-./bin/trmnlp build --png
 ```
 
-Inspect `report/og-vs-x*.png` and rendered PNGs visually to verify zero clipping, crisp dark-mode SVG inversion (`image--adaptive`), and balanced OG vs. TRMNL X proportions.
+### Multi-Device Coverage (Small, Medium, and Large)
+Always design, scale, and verify layouts across **all three TRMNL device size tiers** (and both landscape & portrait):
+- **Small (`screen--sm`, bare / `sm:` classes)** — e.g. `amazon_kindle_2024`
+- **Medium (`screen--md`, `md:` classes)** — e.g. TRMNL OG (`og_png` 1-bit / `og_plus` 2-bit, `800×480`)
+- **Large (`screen--lg`, `lg:` classes)** — e.g. TRMNL X (`v2` 4-bit, `1872×1404` / `1040×780` CSS)
+
+Scale both **typography** (`title--*`, `value--*`, `label--*`, `description--*`) AND **SVG visuals / spacing** (`h--* md:h--* lg:h--*`, `gap--* lg:gap--*`) so TRMNL X fills the canvas proportionally instead of leaving excess whitespace.
+
+### Always Inspect & Refresh `README.md` Previews
+Whenever markup, visuals, or layouts change:
+1. Visually inspect `report/og-vs-x*.png` and the rendered Small (`amazon_kindle_2024`), Medium (`og_png`), and Large (`v2` TRMNL X) PNGs in `report/images/` to confirm zero clipping, crisp dark-mode SVG inversion (`image--adaptive`), and balanced proportions across all 4 views.
+2. Refresh the preview screenshots in `assets/demo/` (covering **Small**, **Medium / TRMNL OG**, and **Large / TRMNL X** views) from `report/images/` and ensure `README.md` displays the latest previews.
 
 ## 4. Non-Negotiable Rules
 

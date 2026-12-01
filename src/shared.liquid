@@ -4,6 +4,7 @@
   ============================================================================
   Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
   Spec:      docs/PRD.md
+  Breakpoints: default/sm (small screens), md: (OG / medium), lg: (TRMNL X / large)
 {% endcomment %}
 
 {% assign cf = trmnl.plugin_settings.custom_fields_values %}
@@ -50,9 +51,9 @@
     <span class="index">{{ index }}</span>
   </div>
   <div class="content">
-    <span class="title title--small lg:title--large" data-clamp="1">{{ prompt }}</span>
+    <span class="title title--small md:title--base lg:title--xlarge" data-clamp="1">{{ prompt }}</span>
     {% if topic and topic != "" %}
-    <span class="label label--small label--gray 1bit:text--black lg:label--base">{{ topic }}</span>
+    <span class="label label--small label--gray 1bit:text--black md:label--small lg:label--large">{{ topic }}</span>
     {% endif %}
   </div>
 </div>
@@ -64,16 +65,16 @@
     <span class="index">{{ index }}</span>
   </div>
   <div class="content">
-    <span class="title title--small lg:title--base" data-clamp="1">{{ prompt }}</span>
+    <span class="title title--small md:title--small lg:title--xlarge" data-clamp="1">{{ prompt }}</span>
   </div>
 </div>
 {% endtemplate %}
 
 {% template error_state %}
 <div class="flex flex--col flex--center gap--small h--full text--center">
-  <span class="label label--inverted">KIDS MATH WORKSHEET</span>
-  <span class="title title--base lg:title--large">Ready to Practice</span>
-  <span class="description lg:description--large" data-clamp="2">Refresh the plugin to generate a fresh K-2 math board.</span>
+  <span class="label label--inverted lg:label--large">KIDS MATH WORKSHEET</span>
+  <span class="title title--base lg:title--xlarge">Ready to Practice</span>
+  <span class="description lg:description--xlarge" data-clamp="2">Refresh the plugin to generate a fresh K-2 math board.</span>
 </div>
 {% endtemplate %}
 

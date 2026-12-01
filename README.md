@@ -10,15 +10,32 @@ A calm, screen-free Montessori-inspired math practice board for **[TRMNL](https:
 - **Quick Warm-Up Problems**: 3–4 fresh, unique mental math drills tailored to your child's grade and selected focus topics.
 - **Daily Fun Math Fact**: Kid-friendly number and geometry facts rotated once per local calendar day.
 - **Optional Subtle Answer Key**: Hidden by default to encourage conversation; toggleable in settings for independent self-checking.
+- **Responsive Across Small, Medium, and Large Devices**: Scales typography, spacing, and vector SVG visuals cleanly across **Small (`screen--sm`)**, **Medium / TRMNL OG (`screen--md`)**, and **Large / TRMNL X (`screen--lg`)** displays in landscape, portrait, and dark mode.
 - **Zero Setup Friction**: No API keys or accounts required — polls the repository's lightweight [`data/content-bank.json`](data/content-bank.json) with a built-in resilient fallback in [`src/transform.js`](src/transform.js).
 
 ## 🖼️ Layout Previews
 
-| Full Layout (`800×480` OG / `1040×780` X) | Half Horizontal (`800×240`) |
+### Large — TRMNL X (`1872×1404` 4-bit, `screen--lg`)
+
+| Full Layout | Half Horizontal |
 |---|---|
-| ![Full Layout Preview](assets/demo/preview-full.png) | ![Half Horizontal Preview](assets/demo/preview-half-horizontal.png) |
-| **Half Vertical (`400×480`)** | **Quadrant (`400×240`)** |
-| ![Half Vertical Preview](assets/demo/preview-half-vertical.png) | ![Quadrant Preview](assets/demo/preview-quadrant.png) |
+| ![TRMNL X Full Layout Preview](assets/demo/preview-x-full.png) | ![TRMNL X Half Horizontal Preview](assets/demo/preview-x-half-horizontal.png) |
+| **Half Vertical** | **Quadrant** |
+| ![TRMNL X Half Vertical Preview](assets/demo/preview-x-half-vertical.png) | ![TRMNL X Quadrant Preview](assets/demo/preview-x-quadrant.png) |
+
+### Medium — TRMNL OG (`800×480` 1-bit, `screen--md`)
+
+| Full Layout | Half Horizontal |
+|---|---|
+| ![TRMNL OG Full Layout Preview](assets/demo/preview-full.png) | ![TRMNL OG Half Horizontal Preview](assets/demo/preview-half-horizontal.png) |
+| **Half Vertical** | **Quadrant** |
+| ![TRMNL OG Half Vertical Preview](assets/demo/preview-half-vertical.png) | ![TRMNL OG Quadrant Preview](assets/demo/preview-quadrant.png) |
+
+### Small (`screen--sm` — e.g. Kindle 2024)
+
+| Full Layout (`screen--sm`) |
+|---|
+| ![Small Screen Full Layout Preview](assets/demo/preview-small-full.png) |
 
 ## ⚙️ Parent Settings (`src/settings.yml`)
 
@@ -41,7 +58,7 @@ Requires Docker (recommended via [`bin/trmnlp`](bin/trmnlp)) or Ruby 4.0+ (`gem 
 # Run all 36 official TRMNL static lint checks
 ./bin/trmnlp lint
 
-# Run headless Firefox RSpec tests (OG & X, portrait, dark mode, all options, API fallbacks)
+# Run headless Firefox RSpec tests across Small, Medium (OG), and Large (TRMNL X) devices
 ./bin/trmnlp test --report report
 
 # Render static HTML + PNG snapshots into _build/
@@ -56,14 +73,16 @@ trmnl-kids-worksheet/
 │   └── PRD.md                      # Detailed Product Requirements Document & curriculum spec
 ├── data/
 │   └── content-bank.json           # Curated K-2 fun math facts & word problem bank
+├── assets/
+│   └── demo/                       # Rendered Small, Medium (OG), and Large (TRMNL X) previews
 ├── src/
 │   ├── settings.yml                # TRMNL plugin settings & custom_fields schema
 │   ├── transform.js                # Node 24 serverless generator (problems + inline SVGs + fallback)
 │   ├── shared.liquid               # Shared variables, title bar SVG icon, reusable partials
-│   ├── full.liquid                 # Full-screen workbook canvas (800×480 OG / 1040×780 X)
-│   ├── half_horizontal.liquid      # Side-by-side banner (800×240)
-│   ├── half_vertical.liquid        # Stacked column card (400×480)
-│   └── quadrant.liquid             # Single featured flashcard (400×240)
+│   ├── full.liquid                 # Full-screen workbook canvas (sm / md / lg)
+│   ├── half_horizontal.liquid      # Side-by-side banner (sm / md / lg)
+│   ├── half_vertical.liquid        # Stacked column card (sm / md / lg)
+│   └── quadrant.liquid             # Single featured flashcard (sm / md / lg)
 ├── tests/
 │   └── plugin_spec.rb              # RSpec headless browser & transform unit tests
 ├── bin/trmnlp                      # Official TRMNL CLI wrapper
