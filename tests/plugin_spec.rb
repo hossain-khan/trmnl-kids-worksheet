@@ -102,6 +102,24 @@ RSpec.describe 'Kids Math Worksheet' do
     end
   end
 
+  # Question-type gallery: every featured topic on OG (md) and TRMNL X (lg) across all views.
+  # Renders feed README previews and whitespace analysis (see assets/demo/topics/).
+  describe 'question type gallery' do
+    %w[og_png v2].each do |device|
+      %w[counting add_sub patterns time word_problems shapes].each do |topic|
+        %w[full half_horizontal half_vertical quadrant].each do |view|
+          it "gallery #{device} #{view} topic=#{topic}" do
+            fields = custom_fields.merge('focus_topics' => [topic])
+            screen = trmnl.render(view:, device:, now:, mocks:, custom_fields: fields)
+            expect(screen).to have_no_cut_text
+            expect(screen).to have_no_overflow
+            expect(screen).to have_no_problems
+          end
+        end
+      end
+    end
+  end
+
   describe 'complete educational content on the display' do
     %w[amazon_kindle_2024 og_png v2].each do |device|
       %i[landscape portrait].each do |orientation|
