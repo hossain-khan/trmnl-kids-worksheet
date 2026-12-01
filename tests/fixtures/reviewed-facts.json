@@ -1,0 +1,50 @@
+[
+  {
+    "id": "zero_add",
+    "text": "Adding 0 to a number leaves it unchanged."
+  },
+  {
+    "id": "circle",
+    "text": "A circle has no corners and no straight sides."
+  },
+  {
+    "id": "even_sum",
+    "text": "The sum of two even whole numbers is even."
+  },
+  {
+    "id": "odd_sum",
+    "text": "The sum of two odd whole numbers is even."
+  },
+  {
+    "id": "square",
+    "text": "A square is a rectangle with four equal sides."
+  },
+  {
+    "id": "hour",
+    "text": "There are 60 minutes in 1 hour."
+  },
+  {
+    "id": "week",
+    "text": "There are 7 days in 1 week and 14 days in 2 weeks."
+  },
+  {
+    "id": "year",
+    "text": "There are 12 months in 1 year."
+  },
+  {
+    "id": "fives",
+    "text": "Starting at 0 and counting by 5 gives numbers ending in 0 or 5."
+  },
+  {
+    "id": "tens",
+    "text": "Adding 10 to a whole number keeps its ones digit the same."
+  },
+  {
+    "id": "add_order",
+    "text": "Changing the order of two numbers in addition keeps the sum the same."
+  },
+  {
+    "id": "dozen",
+    "text": "A dozen means 12, and half a dozen means 6."
+  }
+]

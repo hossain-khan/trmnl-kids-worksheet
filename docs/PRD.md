@@ -153,19 +153,21 @@ TRMNL Renderer (OG 1/2-bit, X 4-bit, Color, Dark Mode, Themes)
 ### 7.2 Content Bank Schema (`data/content-bank.json`)
 ```json
 {
-  "version": 1,
+  "version": 2,
   "fun_facts": [
-    { "id": "zero", "text": "Zero is the only number that cannot be written in Roman numerals." }
+    { "id": "zero_add", "text": "Adding 0 to a number leaves it unchanged." }
   ],
   "word_problems": {
     "k": [
-      { "prompt": "Mia has 4 red apples and 3 green apples. How many apples in all?", "answer": "7", "topic": "word_problems" }
+      { "type": "add", "a": 4, "b": 3, "answer": "7", "prompt": "Mia has 4 red blocks and 3 blue blocks. How many blocks in all?" }
     ],
     "g1": [],
     "g2": []
   }
 }
 ```
+
+Version 2 uses structured operands and reviewed sentence templates. The transform calculates and validates answers, rejects mismatched wording, and accepts only reviewed facts. The `prompt` field is retained for older deployed plugins. See [CORRECTNESS.md](CORRECTNESS.md) for the validation contract and review process.
 
 ### 7.3 Transform Output Contract (`run(input)` → Merge Variables)
 ```json
@@ -208,7 +210,8 @@ Before any release or Recipe Directory submission:
    - `it_behaves_like 'a publishable recipe'` across all 4 views × 5 devices/orientations (`og_png`, `og_plus`, `og_plus` portrait, `v2`, `v2` portrait), dark mode (including SVG `keep_each_image_of`), all 3 API failure modes, all `grade_level` & boolean option screens, `have_no_cut_text`, `have_ink`, and serverless limits.
    - `have_no_overflow` across all 4 views and at `text_scale: 'large'`.
    - Unit specs for `trmnl.transform(...)` covering every grade level (`k`, `g1`, `g2`, `mixed`), individual `focus_topics`, `show_answers` toggle, `child_name`, and API failure resilience.
-3. **Visual Review:** Inspect `report/og-vs-x*.png`, 1-bit `og_png` renders, TRMNL X portrait, and dark mode renders to verify clean typography, SVG legibility, and balanced whitespace.
+3. **Mathematical Correctness:** `node --test tests/correctness.test.cjs` passes, including exhaustive bounded generator choices, independent answer solvers, SVG semantics, structured-bank validation, and reviewed wording fixtures.
+4. **Visual Review:** Inspect `report/og-vs-x*.png`, 1-bit `og_png` renders, TRMNL X portrait, and dark mode renders to verify clean typography, SVG legibility, and balanced whitespace.
 
 ---
 

@@ -67,6 +67,10 @@ Requires Docker (recommended via [`bin/trmnlp`](bin/trmnlp)) or Ruby 4.0+ (`gem 
 ./bin/trmnlp build --png
 ```
 
+## Correctness checks
+
+Run `node --test tests/correctness.test.cjs` to verify the bounded question generators, SVG learning aids, content-bank answers, fallback content, and complete worksheets with independent solvers. CI runs this alongside the TRMNL checks. See [the correctness contract](docs/CORRECTNESS.md) for coverage, the reviewed fact collection, content-bank version 2, and limits of the guarantees.
+
 ## 🚀 Deploying & Syncing to TRMNL
 
 1. **Authenticate once** with your TRMNL account API key (saved to `~/.config/trmnlp/config.yml`):

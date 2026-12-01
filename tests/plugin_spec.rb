@@ -101,4 +101,37 @@ RSpec.describe 'Kids Math Worksheet' do
       expect(screen).to have_no_problems
     end
   end
+
+  describe 'complete educational content on the display' do
+    %w[amazon_kindle_2024 og_png v2].each do |device|
+      %i[landscape portrait].each do |orientation|
+        %w[full half_horizontal half_vertical quadrant].each do |view|
+          it "shows the complete word question on #{device} #{orientation} #{view}" do
+            # Longest template, with two-digit operands, rather than a lucky short random question.
+            entry = {
+              'type' => 'missing', 'a' => 10, 'b' => 20, 'answer' => '10',
+              'prompt' => 'Maya has 10 pencils and needs 20 in all. How many more pencils does she need?'
+            }
+            data = content_bank.merge('word_problems' => { 'g1' => [entry] })
+            fields = custom_fields.merge('focus_topics' => ['word_problems'])
+            screen = trmnl.render(view:, device:, orientation:, now:, data:, custom_fields: fields)
+            expect(screen).to have_text(entry['prompt'])
+            expect(screen).to have_no_cut_text
+            expect(screen).to have_no_overflow
+            expect(screen).to have_no_problems
+          end
+        end
+      end
+
+      it "shows the exact generated answer key on #{device}" do
+        fields = custom_fields.merge('show_answers' => 'true')
+        generated = trmnl.transform(device:, now:, mocks:, custom_fields: fields)
+        screen = trmnl.render(view: 'full', device:, now:, mocks:, custom_fields: fields)
+        expect(screen).to have_text("Answers: #{generated.data['answer_summary']}")
+        expect(screen).to have_no_cut_text
+        expect(screen).to have_no_overflow
+      end
+    end
+  end
+
 end

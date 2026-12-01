@@ -3,32 +3,37 @@
 // 4 unique quick warm-up drills, and a date-seeded daily fun math fact.
 // Resilient fallback ensures a complete worksheet even if the remote JSON bank is unreachable.
 
+// Reviewed facts: remote content must match both ID and wording.
 const FALLBACK_FACTS = [
-  { text: "Zero is the only number that cannot be written in Roman numerals." },
-  { text: "A circle has zero corners and zero straight sides — just one smooth curve!" },
-  { text: "The word FORTY is the only number whose letters are in alphabetical order." },
-  { text: "Honeybees build honeycombs with hexagons because 6-sided shapes fit with no gaps." },
-  { text: "We count in groups of 10 because humans have 10 fingers!" },
-  { text: "Every number you say when skip counting by 5s ends in either 0 or 5!" },
-  { text: "A triangle is the strongest shape in building bridges because it cannot squish flat." },
-  { text: "When you add two numbers, switching their order always gives the exact same sum!" },
+  { id: "zero_add", text: "Adding 0 to a number leaves it unchanged." },
+  { id: "circle", text: "A circle has no corners and no straight sides." },
+  { id: "even_sum", text: "The sum of two even whole numbers is even." },
+  { id: "odd_sum", text: "The sum of two odd whole numbers is even." },
+  { id: "square", text: "A square is a rectangle with four equal sides." },
+  { id: "hour", text: "There are 60 minutes in 1 hour." },
+  { id: "week", text: "There are 7 days in 1 week and 14 days in 2 weeks." },
+  { id: "year", text: "There are 12 months in 1 year." },
+  { id: "fives", text: "Starting at 0 and counting by 5 gives numbers ending in 0 or 5." },
+  { id: "tens", text: "Adding 10 to a whole number keeps its ones digit the same." },
+  { id: "add_order", text: "Changing the order of two numbers in addition keeps the sum the same." },
+  { id: "dozen", text: "A dozen means 12, and half a dozen means 6." },
 ];
 
 const FALLBACK_WORD_PROBLEMS = {
   k: [
-    { prompt: "Mia has 4 red apples and 3 green apples. How many apples in all?", answer: "7" },
-    { prompt: "Leo sees 6 ducks in a pond. 2 ducks fly away. How many ducks are left?", answer: "4" },
-    { prompt: "Zoe stacked 6 blue blocks and 4 yellow blocks. How many blocks in all?", answer: "10" },
+    { type: "add", a: 4, b: 3, answer: "7" },
+    { type: "subtract", a: 6, b: 2, answer: "4" },
+    { type: "add", a: 5, b: 4, answer: "9" },
   ],
   g1: [
-    { prompt: "Maya read 8 pages before dinner and 7 pages after. How many pages in all?", answer: "15" },
-    { prompt: "A bus had 18 kids on it. 6 kids got off at the park. How many stayed on?", answer: "12" },
-    { prompt: "Lily has 6 markers. She needs 14 for her class. How many more does she need?", answer: "8" },
+    { type: "add", a: 8, b: 7, answer: "15" },
+    { type: "subtract", a: 16, b: 7, answer: "9" },
+    { type: "add", a: 9, b: 5, answer: "14" },
   ],
   g2: [
-    { prompt: "A library shelf has 34 storybooks and 25 science books. How many books in all?", answer: "59" },
-    { prompt: "There are 4 bags with 5 oranges in each bag. How many oranges are there in all?", answer: "20" },
-    { prompt: "Sofia had 62 stickers and gave 18 to her brother. How many stickers are left?", answer: "44" },
+    { type: "add", a: 34, b: 25, answer: "59" },
+    { type: "subtract", a: 62, b: 18, answer: "44" },
+    { type: "multiply", a: 4, b: 5, answer: "20" },
   ],
 };
 
@@ -267,6 +272,34 @@ function resolveEffectiveGrade(gradeKey, rng) {
   return GRADE_LABELS[gradeKey] ? gradeKey : "g1";
 }
 
+// Only fixed, reviewed sentence templates can reach the display. Remote prose and
+// stored answers are never trusted. Version-1 banks safely use the built-in pool.
+function validateWordProblem(entry, grade) {
+  if (!entry || typeof entry !== "object" || !["k", "g1", "g2"].includes(grade)) return null;
+  const { type, a, b } = entry;
+  const limit = grade === "k" ? 10 : grade === "g1" ? 20 : 100;
+  if (![a, b].every((n) => Number.isInteger(n) && n >= 1 && n <= limit)) return null;
+  let answer, prompt;
+  if (type === "add") {
+    answer = a + b;
+    prompt = `Mia has ${a} red ${a === 1 ? "block" : "blocks"} and ${b} blue ${b === 1 ? "block" : "blocks"}. How many blocks in all?`;
+  } else if (type === "subtract" && a >= b) {
+    answer = a - b;
+    prompt = `Leo has ${a} ${a === 1 ? "sticker" : "stickers"} and gives away ${b}. How many stickers are left?`;
+  } else if (type === "missing" && b >= a) {
+    answer = b - a;
+    prompt = `Maya has ${a} ${a === 1 ? "pencil" : "pencils"} and needs ${b} in all. How many more pencils does she need?`;
+  } else if (type === "multiply" && grade === "g2" && a <= 10 && b <= 10) {
+    answer = a * b;
+    prompt = `There ${a === 1 ? "is" : "are"} ${a} ${a === 1 ? "bag" : "bags"} with ${b} ${b === 1 ? "block" : "blocks"} in each bag. How many blocks in all?`;
+  } else {
+    return null;
+  }
+  if (answer < 0 || answer > limit || entry.answer !== String(answer)) return null;
+  if (entry.prompt !== undefined && entry.prompt !== prompt) return null;
+  return { prompt, answer: String(answer) };
+}
+
 function buildFeaturedChallenge(grade, topic, rng, wordBank) {
   if (topic === "counting") {
     if (grade === "k") {
@@ -400,8 +433,8 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
   }
 
   if (topic === "patterns") {
-    const step = grade === "k" ? pick(rng, [1, 2]) : grade === "g1" ? pick(rng, [2, 5, 10]) : pick(rng, [3, 4, 5, 10]);
-    const start = grade === "k" ? randInt(rng, 1, 4) : randInt(rng, 2, 20);
+    const step = grade === "k" ? pick(rng, [1, 2]) : grade === "g1" ? pick(rng, [2, 5]) : pick(rng, [3, 4, 5, 10]);
+    const start = grade === "k" ? randInt(rng, 1, 4) : randInt(rng, 2, Math.min(20, (grade === "g1" ? 30 : 100) - step * 4));
     const seq = [start, start + step, start + step * 2, start + step * 3];
     return {
       topic_label: "Patterns",
@@ -415,15 +448,15 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
   }
 
   // word_problems (default fallback)
-  const gradePool = (wordBank && Array.isArray(wordBank[grade]) && wordBank[grade].length > 0)
-    ? wordBank[grade]
-    : FALLBACK_WORD_PROBLEMS[grade] || FALLBACK_WORD_PROBLEMS.g1;
+  const candidates = wordBank && Array.isArray(wordBank[grade]) ? wordBank[grade] : [];
+  const valid = candidates.map((entry) => validateWordProblem(entry, grade)).filter(Boolean);
+  const gradePool = valid.length ? valid : FALLBACK_WORD_PROBLEMS[grade].map((entry) => validateWordProblem(entry, grade));
   const wp = pick(rng, gradePool);
   return {
     topic_label: "Word Puzzle",
     prompt: wp.prompt,
     equation: "",
-    hint: "Listen for clue words like 'in all' or 'left'.",
+    hint: "Use the numbers in the story to work it out.",
     svg_data_uri: "",
     is_wide_visual: false,
     answer: String(wp.answer),
@@ -432,8 +465,8 @@ function buildFeaturedChallenge(grade, topic, rng, wordBank) {
 
 function buildWarmupProblem(grade, topic, rng) {
   if (topic === "patterns") {
-    const step = grade === "k" ? 1 : grade === "g1" ? pick(rng, [2, 5, 10]) : pick(rng, [3, 5, 10]);
-    const start = grade === "k" ? randInt(rng, 1, 6) : randInt(rng, 1, 15) * (step === 10 ? 1 : 1);
+    const step = grade === "k" ? 1 : grade === "g1" ? pick(rng, [2, 5]) : pick(rng, [3, 5, 10]);
+    const start = grade === "k" ? randInt(rng, 1, 6) : randInt(rng, 1, Math.min(15, (grade === "g1" ? 30 : 100) - step * 3));
     return {
       prompt: `${start}, ${start + step}, ${start + step * 2}, ?`,
       answer: String(start + step * 3),
@@ -586,8 +619,24 @@ function run(input) {
     }
   }
 
+  // A bounded random retry must not silently produce an incomplete worksheet.
+  // Enumerate alternate seeds deterministically if collisions exhausted the first pass.
+  for (let seed = 0; warmups.length < 4 && seed < 1000; seed++) {
+    const retryRng = createRng(seed);
+    const problem = buildWarmupProblem(resolveEffectiveGrade(gradeKey, retryRng), pick(retryRng, topics), retryRng);
+    if (!seen.has(problem.prompt)) {
+      seen.add(problem.prompt);
+      warmups.push({ index: warmups.length + 1, ...problem });
+    }
+  }
+  if (warmups.length !== 4) throw new Error("Cannot generate four unique warm-ups");
+
   // Daily Fun Math Fact seeded strictly by local calendar date
-  const facts = Array.isArray(safeInput.fun_facts) && safeInput.fun_facts.length > 0 ? safeInput.fun_facts : FALLBACK_FACTS;
+  const suppliedFacts = Array.isArray(safeInput.fun_facts) ? safeInput.fun_facts : [];
+  const reviewedFacts = suppliedFacts.filter((fact) => fact && FALLBACK_FACTS.some(
+    (approved) => approved.id === fact.id && approved.text === fact.text
+  ));
+  const facts = reviewedFacts.length ? reviewedFacts : FALLBACK_FACTS;
   const factIndex = hashString(`fact:${dayKey}`) % facts.length;
   const factEntry = facts[factIndex];
   const funFact = typeof factEntry === "string" ? factEntry : factEntry.text;

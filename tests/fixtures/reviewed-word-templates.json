@@ -1,0 +1,6 @@
+{
+  "add": "Mia has {a} red {blocks_a} and {b} blue {blocks_b}. How many blocks in all?",
+  "subtract": "Leo has {a} {stickers_a} and gives away {b}. How many stickers are left?",
+  "missing": "Maya has {a} {pencils_a} and needs {b} in all. How many more pencils does she need?",
+  "multiply": "There {is_are} {a} {bags_a} with {b} {blocks_b} in each bag. How many blocks in all?"
+}
