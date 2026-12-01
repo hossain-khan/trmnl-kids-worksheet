@@ -11,8 +11,10 @@ This repository implements **TRMNL Kids Math Worksheet (K–2)** using **[TRMNL 
 
 ```text
 trmnl-kids-worksheet/
-├── docs/PRD.md                   # Product Requirements Document & curriculum spec
-├── data/content-bank.json        # Curated K-2 fun math facts & word problem bank
+├── docs/
+│   ├── PRD.md                    # Product Requirements Document & curriculum spec
+│   └── CORRECTNESS.md            # Content & solver correctness contract
+├── data/content-bank.json        # Curated K-2 fun math facts & word problem bank (v2)
 ├── .trmnlp.yml                   # Local preview settings & mock custom fields
 ├── bin/trmnlp                    # Official TRMNL CLI wrapper
 ├── src/
@@ -23,8 +25,13 @@ trmnl-kids-worksheet/
 │   ├── half_horizontal.liquid    # Half horizontal banner
 │   ├── half_vertical.liquid      # Half vertical card
 │   └── quadrant.liquid           # Single featured flashcard
-├── tests/plugin_spec.rb          # RSpec headless browser & transform unit tests
-└── assets/demo/                  # Rendered preview screenshots (Small, Medium/OG, Large/TRMNL X)
+├── tests/
+│   ├── plugin_spec.rb            # RSpec headless browser & transform unit tests
+│   ├── correctness.test.cjs      # Node test suite for math solvers, facts & templates
+│   └── fixtures/                 # Reviewed facts & word-problem templates
+└── assets/
+    ├── icon.svg / icon.png       # 512×512 app icons for publishing
+    └── demo/                     # Rendered preview screenshots (Small, OG, TRMNL X, topics/)
 ```
 
 ## 3. Mandatory Verification & Preview Update Loop (`./bin/trmnlp`)
