@@ -19,26 +19,28 @@ Everything you need to work on TRMNL. The references in this skill are **verbati
 
 | # | Reference | What it covers |
 |---|---|---|
-| 1 | [`agent_prompt.md`](../../.claude/skills/trmnl/references/agent_prompt.md) | Core rules: data-first hard gate, mandatory workflows, view dimensions, layout system, image dithering, no-custom-styles, no-emojis, common mistakes. **This is also what TRMNL's MCP server ships as the connection-level instructions to every external client.** |
-| 2 | [`template_guide.md`](../../.claude/skills/trmnl/references/template_guide.md) | THE design system reference — every framework class, layout pattern, chart code, item component, custom-fields YAML schema. Bundled here so non-MCP users can read it offline; MCP-connected users can also fetch it via the design-system template-guide tool. |
-| 3 | [`framework_v3_guide.md`](../../.claude/skills/trmnl/references/framework_v3_guide.md) | v3 supplement: chromatic palette, CSS variables, label variants, `TRMNLCharts`, `TRMNLMaps`, `image--adaptive`. v3.0.3+ specific. |
+| 1 | [`docs/PRD.md`](../../docs/PRD.md) | Product Requirements Document for Kids Math Worksheet (K–2). |
+| 2 | [`agent_prompt.md`](../../.claude/skills/trmnl/references/agent_prompt.md) | Core rules: data-first hard gate, mandatory workflows, view dimensions, layout system, image dithering, no-custom-styles, no-emojis, common mistakes. |
+| 3 | [`template_guide.md`](../../.claude/skills/trmnl/references/template_guide.md) | THE design system reference — every framework class, layout pattern, chart code, item component, custom-fields YAML schema. |
+| 4 | [`framework_v3_guide.md`](../../.claude/skills/trmnl/references/framework_v3_guide.md) | v3 supplement: chromatic palette, CSS variables, label variants, `TRMNLCharts`, `TRMNLMaps`, `image--adaptive`. |
 
-## Local Autonomous Verification Loop (`bin/trmnlp`)
+## Local Autonomous Verification & Preview Rules (`bin/trmnlp`)
 
-This repository includes TRMNL's official local preview and testing CLI wrapper ([`bin/trmnlp`](../../bin/trmnlp), backed by [`usetrmnl/trmnlp`](https://github.com/usetrmnl/trmnlp)). After editing any file in `src/` or `.trmnlp.yml`, run:
+After editing any file in `src/`, `data/`, or `.trmnlp.yml`, run:
 
 1. **Static Lint (JSON output for agents)**:
    ```bash
    ./bin/trmnlp lint --format json
    ```
    Runs all 36 TRMNL lint checks validating `src/settings.yml`, custom fields, Liquid filters/syntax, Framework 3.4 classes/prefixes, and 100 KB upload limits.
-2. **Headless Browser Verification & Publishable Recipe Suite**:
+2. **Headless Browser Verification Across Small, Medium, and Large Devices**:
    ```bash
    ./bin/trmnlp test --report report
    ```
-   Renders all 4 views (`full`, `half_horizontal`, `half_vertical`, `quadrant`) in headless Firefox via Selenium WebDriver, runs `it_behaves_like 'a publishable recipe'` (`have_no_problems`, `have_no_leaked_text`, `have_ink`, `have_no_cut_text`, `have_no_overlapping_text`, dark mode, portrait, TRMNL OG & X, API failures, option screens) plus custom `have_no_overflow` assertions, and writes `report/index.html`, `report/report.json`, and side-by-side `report/og-vs-x*.png` images.
-3. **Static HTML + Device-Accurate PNG Screenshot Generation**:
-   ```bash
-   ./bin/trmnlp build --png
-   ```
-   Outputs rendered HTML (`_build/*.html`) and PNG screenshots (`_build/*.png`) for visual inspection. Supports `--width`, `--height`, and `--palette <id>` for testing TRMNL X and color panels.
+   Always optimize and verify **all three device size tiers** across all 4 views (`full`, `half_horizontal`, `half_vertical`, `quadrant`):
+   - **Small (`screen--sm`, bare / `sm:`)**: e.g. `amazon_kindle_2024`
+   - **Medium (`screen--md`, `md:`)**: e.g. TRMNL OG (`og_png` / `og_plus`)
+   - **Large (`screen--lg`, `lg:`)**: e.g. TRMNL X (`v2`)
+3. **Visual Inspection & README Preview Refresh**:
+   - Inspect `report/og-vs-x*.png` plus Small, Medium (OG), and Large (TRMNL X) renders in `report/images/` to verify zero clipping, crisp dark-mode SVG inversion, and proportional scaling on TRMNL X.
+   - Whenever layout or visuals change, refresh the preview PNGs in `assets/demo/` (covering Small, Medium/OG, and Large/TRMNL X) and keep `README.md` preview tables up to date.

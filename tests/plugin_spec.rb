@@ -29,7 +29,7 @@ RSpec.describe 'Kids Math Worksheet' do
     }
   end
 
-  # Publishable recipe checks across OG 1-bit/2-bit, TRMNL X, portrait, dark mode,
+  # Publishable recipe checks across OG 1-bit/2-bit (md), TRMNL X (lg), portrait, dark mode,
   # API failures, all grade_level/focus_topics/boolean options, cut text, ink, and transform limits.
   it_behaves_like 'a publishable recipe'
 
@@ -66,12 +66,18 @@ RSpec.describe 'Kids Math Worksheet' do
     end
   end
 
-  describe 'layout rendering' do
-    %w[full half_horizontal half_vertical quadrant].each do |view|
-      it "renders the #{view} view cleanly without overflow or problems" do
-        screen = trmnl.render(view:, now:, mocks:, custom_fields:)
-        expect(screen).to have_no_overflow
-        expect(screen).to have_no_problems
+  describe 'layout rendering across small, medium, and large devices' do
+    {
+      'small (amazon_kindle_2024)' => 'amazon_kindle_2024',
+      'medium (og_png)' => 'og_png',
+      'large (TRMNL X / v2)' => 'v2'
+    }.each do |label, device|
+      %w[full half_horizontal half_vertical quadrant].each do |view|
+        it "renders #{view} on #{label} without overflow or problems" do
+          screen = trmnl.render(view:, device:, now:, mocks:, custom_fields:)
+          expect(screen).to have_no_overflow
+          expect(screen).to have_no_problems
+        end
       end
     end
 

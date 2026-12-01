@@ -1,6 +1,6 @@
 {% comment %}
-  QUADRANT.LIQUID — Kids Math Worksheet (400x240)
-  Flashcard: Single Featured Challenge + Compact Visual when applicable.
+  QUADRANT.LIQUID — Kids Math Worksheet
+  Flashcard: Single Featured Challenge + Responsive Visual when applicable.
 {% endcomment %}
 
 <div class="layout layout--col layout--center gap--xsmall lg:gap--small">
@@ -8,18 +8,22 @@
 
   <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center">
     {% if featured.svg_data_uri and featured.svg_data_uri != "" %}
-    <img class="image image--adaptive image--small" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
+      {% if featured.is_wide_visual %}
+      <img class="image image--adaptive h--16 md:h--20 lg:h--32 w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
+      {% else %}
+      <img class="image image--adaptive h--16 md:h--24 lg:h--40 w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
+      {% endif %}
     {% else %}
-    <span class="label label--primary lg:label--large">{{ featured.topic_label | default: "Challenge" }}</span>
+    <span class="label label--primary label--small md:label--base lg:label--xlarge">{{ featured.topic_label | default: "Challenge" }}</span>
     {% endif %}
 
     {% if featured.equation and featured.equation != "" %}
-    <span class="value value--base md:value--large lg:value--xlarge value--tnums" data-fit-value="true">
+    <span class="value value--small md:value--base lg:value--xxlarge value--tnums" data-fit-value="true">
       {{ featured.equation }}
     </span>
-    <span class="description lg:description--large" data-clamp="1">{{ featured.prompt }}</span>
+    <span class="description md:description--base lg:description--xlarge" data-clamp="1">{{ featured.prompt }}</span>
     {% else %}
-    <span class="title title--small md:title--base lg:title--large" data-clamp="2">
+    <span class="title title--small md:title--small lg:title--xlarge" data-clamp="2">
       {{ featured.prompt }}
     </span>
     {% endif %}
