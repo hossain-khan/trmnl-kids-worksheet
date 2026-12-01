@@ -6,7 +6,7 @@
 <div class="layout layout--col layout--center gap--xsmall lg:gap--small">
   {% if has_data %}
 
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center">
+  <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center w--full">
     {% if featured.svg_data_uri and featured.svg_data_uri != "" %}
       {% if featured.is_wide_visual %}
       <img class="image image--adaptive h--16 md:h--20 lg:h--36 w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
@@ -18,7 +18,7 @@
     {% endif %}
 
     {% if featured.equation and featured.equation != "" %}
-    <span class="value value--small md:value--base lg:value--xxxlarge value--tnums" data-fit-value="true">
+    <span class="value value--small md:value--base lg:value--xlarge value--tnums" data-fit-value="true">
       {{ featured.equation }}
     </span>
     <span class="description md:description--base lg:description--xlarge" data-clamp="1">{{ featured.prompt }}</span>
