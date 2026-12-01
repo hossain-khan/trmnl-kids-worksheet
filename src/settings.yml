@@ -1,142 +1,82 @@
 # ============================================================================
-# TRMNL Private Plugin Configuration (src/settings.yml)
-# ============================================================================
-# Changes to this file will be overwritten by `trmnlp pull`.
-#
-# Official References:
-# - Private Plugins:        https://help.trmnl.com/en/articles/9510536-private-plugins
-# - Plugin Strategies:      https://help.trmnl.com/en/articles/17434705-plugin-strategies
-# - Import/Export Spec:     https://help.trmnl.com/en/articles/10542599-importing-and-exporting-private-plugins
-# - Custom Form Builder:    https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder
-# - Recipe Best Practices:  https://help.trmnl.com/en/articles/11395668-recipe-best-practices
-# - Local Dev CLI (trmnlp): https://github.com/usetrmnl/trmnlp
+# TRMNL Plugin Configuration — Kids Math Worksheet (src/settings.yml)
 # ============================================================================
 ---
-# Plugin Name (<= 50 chars, starts with a capital letter; checked by `trmnlp lint`)
-name: Example Plugin
+name: Kids Math Worksheet
+description: Daily K-2 math puzzles & fun facts
+recipe_overview: |
+  Kids Math Worksheet turns your TRMNL ePaper display into a calm, screen-free math board for children in Kindergarten through Grade 2 (ages 5 to 8). Place your display on the kitchen counter, breakfast table, or homework desk to spark quick, joyful daily math conversations without handing your child a distracting tablet.
 
-# Optional one-line summary (<= 35 chars; checked by `trmnlp lint`, shown by `trmnlp list`)
-description: Template plugin for TRMNL devices
+  Every refresh presents a featured visual or word challenge paired with crisp line-art learning aids — including ten-frames, counting shape groups, analog clocks, number lines, dot arrays, and number bonds — alongside quick mental math warm-up problems and a daily fun math fact.
 
-# Optional free-text overview shown on published Recipe pages (line breaks preserved).
-# First 120 chars feed link previews. Use >= 100 words for search engine indexing
-# (`trmnlp lint` flags non-empty overviews shorter than 100 words).
-# recipe_overview: |
-#   Describe what your Recipe displays, why someone would install it, and how it works...
+  Parents can tailor the worksheet by grade level (Kindergarten, Grade 1, Grade 2, or K-2 Mix), focus on specific skills like telling time or addition and subtraction, personalize the header with their child's name, and optionally reveal a subtle answer key for independent self-checking.
 
-# TRMNL Design System version ("latest" tracks newest release, or pin e.g. "3.4.7")
-# Docs: https://trmnl.com/framework/docs/3.4
 framework_version: latest
-
-# Data Strategy: How data reaches TRMNL before rendering
-# Options:
-# - polling:       TRMNL fetches your URL(s) on a schedule (JSON, XML, RSS, CSV, plain text)
-# - webhook:       Your service POSTs {"merge_variables": {...}} to TRMNL's webhook URL (max 5KB, 10KB on TRMNL+)
-#                  Note: Published webhook recipes must include a `copyable_webhook_url` custom field!
-# - plugin_merge:  Combines data already fetched by other plugins on your account
-# - static:        Hardcoded JSON string in `static_data`
-# - async_polling: Server responds HTTP 202 immediately, then POSTs to {{ callback_url }} within 15m
-# - none:          No external data (uses `trmnl.*` globals or client-side JS only)
 strategy: polling
-
-# Refresh Interval / Fastest Refresh Rate (in minutes)
-# Standard options: 15 | 30 | 60 | 180 | 360 | 720 | 1440 (5m available with TRMNL+)
-refresh_interval: 15
-
-# ============================================================================
-# Polling Strategy Configuration (used when strategy is 'polling' or 'async_polling')
-# ============================================================================
-# Provide 1 or more complete http(s) URLs (line-break separated).
-# - Single URL: fields are available at root (e.g., {{ value }}, or {{ data[0] }} if root is an array)
-# - Multiple URLs: available under indexed nodes ({{ IDX_0.field }}, {{ IDX_1.field }})
-# - Supports Liquid interpolation of custom fields ({{ api_key }}) and globals ({{ trmnl.user.first_name }})
-# - Quick test endpoint: https://trmnl.com/custom_plugin_example_data.json
-polling_url: "https://trmnl.com/custom_plugin_example_data.json"
-
-# HTTP Method for Polling: get | post
+refresh_interval: 60
+polling_url: "https://raw.githubusercontent.com/hossain-khan/trmnl-kids-worksheet/main/data/content-bank.json"
 polling_verb: get
-
-# Polling Headers (optional)
-# One header per line as `Name: Value` or `name=value`.
-# Supports custom field interpolation (e.g., `authorization=Bearer {{ api_key }}`).
-# Note: Encode literal `=` in header values as `%3D` or use `{{ api_key | url_encode }}`.
 polling_headers: ""
-
-# Polling Body (optional, JSON string for POST requests; supports Liquid interpolation)
 polling_body: ""
-
-# ============================================================================
-# Static Strategy Configuration (used when strategy is 'static')
-# ============================================================================
-static_data: '{"has_data": true, "title": "Example Value", "value": 42, "status": "success"}'
-
-# ============================================================================
-# Serverless Transform & OAuth2 (optional)
-# ============================================================================
-# Explicit serverless transform language (`python` | `node` | `ruby` | `php`); inferred from src/transform.*
-# serverless_language: python
-#
-# OAuth2 provider settings (beta — round-trips with `trmnlp push`/`pull`; keep client secrets in env vars):
-# oauth_enabled: "true"
-# oauth_authorize_url: https://provider.example.com/oauth/authorize
-# oauth_token_url: https://provider.example.com/oauth/token
-# oauth_scopes: "read:user"
-# oauth_pkce_enabled: "true"
-
-# ============================================================================
-# Display Options (quotes around 'no' / 'yes' are required in YAML!)
-# ============================================================================
-# Remove Bleed Margin (removes the default screen padding for edge-to-edge layouts)
+serverless_language: node
 no_screen_padding: 'no'
-
-# Dark Mode ('yes' inverts screen colors; note: active Framework v3 themes override dark_mode)
 dark_mode: 'no'
 
-# ============================================================================
-# Custom Plugin Form Fields (optional)
-# ============================================================================
-# Accessed in templates via: {{ trmnl.plugin_settings.custom_fields_values.keyname }}
-# (Note the plural `custom_fields_values` — `custom_field_values` is always empty!)
-# Accessed in polling_url / polling_headers / polling_body via: {{ keyname }}
-# Full reference and additional examples in `custom-fields.yml`
 custom_fields:
   - keyname: about
     name: About This Plugin
     field_type: author_bio
-    category: productivity,utilities
-    description: A starter template plugin built on TRMNL Framework 3.4.
-    github_url: https://github.com/hossain-khan/trmnl-plugin-template
-    learn_more_url: https://help.trmnl.com/en/articles/9510536-private-plugins
+    category: education,family
+    description: >-
+      A calm, screen-free Montessori-style math worksheet for Kindergarten through Grade 2 kids,
+      featuring crisp visual puzzles, quick warm-up problems, and daily fun math facts.
+    github_url: https://github.com/hossain-khan/trmnl-kids-worksheet
+    learn_more_url: https://github.com/hossain-khan/trmnl-kids-worksheet/blob/main/docs/PRD.md
 
-  - keyname: show_details
+  - keyname: grade_level
+    field_type: select
+    name: Grade Level
+    description: Choose your child's current grade or blend all K-2 skills
+    options:
+      - Kindergarten: k
+      - Grade 1: g1
+      - Grade 2: g2
+      - K-2 Mix: mixed
+    default: g1
+    optional: true
+
+  - keyname: focus_topics
+    field_type: select
+    multiple: true
+    name: Focus Topics
+    description: Pick specific skills to practice, or leave blank for a balanced mix
+    options:
+      - Counting & Visuals: counting
+      - Addition & Subtraction: add_sub
+      - Patterns & Logic: patterns
+      - Telling Time: time
+      - Word Problems: word_problems
+      - Shapes & Comparing: shapes
+    optional: true
+
+  - keyname: show_fun_fact
     field_type: boolean
-    name: Show Additional Details
-    description: Display secondary metrics in the layout
+    name: Show Daily Fun Math Fact
+    description: Display a kid-friendly math fact at the bottom of the Full view
     default: true
     optional: true
 
-  - keyname: custom_title
-    field_type: string
-    name: Custom Plugin Title
-    description: Leave blank to use the plugin instance name
-    placeholder: Example Plugin
+  - keyname: show_answers
+    field_type: boolean
+    name: Show Subtle Answer Key
+    description: Show a compact answer strip at the bottom corner for self-checking
+    default: false
     optional: true
 
-  # Example additional fields (uncomment and reference in polling_url / shared.liquid):
-  # - keyname: api_key
-  #   field_type: password
-  #   name: API Key
-  #   description: Required for authenticating with the data service
-  #   placeholder: Enter your API key
-  #   optional: true
-  #
-  # - keyname: data_source
-  #   field_type: select
-  #   name: Data Source
-  #   description: Select which data source to display
-  #   options:
-  #     - Source A: source_a
-  #     - Source B: source_b
-  #     - Source C: source_c
-  #   default: source_a
-  #   optional: true
+  - keyname: child_name
+    field_type: string
+    name: Child's Name
+    description: Optional name shown in the title bar (e.g. Maya's Math Board)
+    placeholder: Maya
+    maxlength: 24
+    optional: true

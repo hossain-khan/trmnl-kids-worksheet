@@ -2,67 +2,97 @@
 
 require 'json'
 
-# This plugin's tests, run with `./bin/trmnlp test` (add `--report report` for a page of every screen it drew).
-# Docs: https://github.com/usetrmnl/trmnlp/blob/main/docs/testing.md
-RSpec.describe 'Example Plugin' do
-  let(:sample_data) do
-    JSON.parse(File.read(File.expand_path('../assets/demo/sample-data.json', __dir__)))
+# RSpec tests for Kids Math Worksheet (K-2).
+# Run with `./bin/trmnlp test --report report`
+RSpec.describe 'Kids Math Worksheet' do
+  let(:content_bank) do
+    JSON.parse(File.read(File.expand_path('../data/content-bank.json', __dir__)))
   end
 
-  # Canned answers for the requests the plugin makes, its polling urls and its transform's own.
   let(:mocks) do
     {
-      'https://trmnl.com/custom_plugin_example_data.json' => {
-        json: sample_data
+      'https://raw.githubusercontent.com/hossain-khan/trmnl-kids-worksheet/main/data/content-bank.json' => {
+        json: content_bank
       }
     }
   end
 
-  # The values of the custom fields in src/settings.yml to test with.
-  # Note: TRMNL saves boolean fields as strings ("true" / "false").
+  let(:now) { '2026-11-30T13:00:00Z' }
+
   let(:custom_fields) do
     {
-      'show_details' => 'true',
-      'custom_title' => 'Example Plugin'
+      'grade_level' => 'g1',
+      'focus_topics' => [],
+      'show_fun_fact' => 'true',
+      'show_answers' => 'false',
+      'child_name' => ''
     }
   end
 
-  # Every view on TRMNL's devices (OG 1-bit/2-bit, X, landscape & portrait), dark mode,
-  # API failures, select/boolean options, cut text, blank screens, leaked values, and transform limits.
+  # Publishable recipe checks across OG 1-bit/2-bit, TRMNL X, portrait, dark mode,
+  # API failures, all grade_level/focus_topics/boolean options, cut text, ink, and transform limits.
   it_behaves_like 'a publishable recipe'
 
-  context 'with sample data' do
+  describe 'transform generator' do
+    %w[k g1 g2 mixed].each do |grade|
+      it "generates a complete worksheet for grade_level=#{grade}" do
+        run = trmnl.transform(now:, mocks:, custom_fields: custom_fields.merge('grade_level' => grade))
+        expect(run.error).to be_nil
+        expect(run).to stay_within_serverless_limits
+        expect(run.data['has_data']).to eq(true)
+        expect(run.data['featured']['prompt']).not_to be_empty
+        expect(run.data['featured']['answer']).not_to be_empty
+        expect(run.data['warmups'].size).to eq(4)
+        expect(run.data['warmups'].map { it['prompt'] }.uniq.size).to eq(4)
+        expect(run.data['fun_fact']).not_to be_empty
+      end
+    end
+
+    %w[counting add_sub patterns time word_problems shapes].each do |topic|
+      it "focuses cleanly on topic=#{topic}" do
+        run = trmnl.transform(now:, mocks:, custom_fields: custom_fields.merge('focus_topics' => [topic]))
+        expect(run.error).to be_nil
+        expect(run.data['featured']['prompt']).not_to be_empty
+        expect(run.data['warmups'].size).to eq(4)
+      end
+    end
+
+    it 'falls back gracefully when the remote content bank returns 500' do
+      run = trmnl.transform(now:, mocks: { '*' => { status: 500, body: '' } }, custom_fields:)
+      expect(run.error).to be_nil
+      expect(run.data['has_data']).to eq(true)
+      expect(run.data['fun_fact']).not_to be_empty
+      expect(run.data['warmups'].size).to eq(4)
+    end
+  end
+
+  describe 'layout rendering' do
     %w[full half_horizontal half_vertical quadrant].each do |view|
-      it "renders the #{view} view without overflow or problems" do
-        screen = trmnl.render(view:, mocks:, custom_fields:)
-        expect(screen).to have_text('Example Value')
-        expect(screen).to have_text('42')
+      it "renders the #{view} view cleanly without overflow or problems" do
+        screen = trmnl.render(view:, now:, mocks:, custom_fields:)
         expect(screen).to have_no_overflow
         expect(screen).to have_no_problems
       end
     end
 
+    it 'shows the subtle answer key only when show_answers is enabled' do
+      hidden = trmnl.render(view: 'full', now:, mocks:, custom_fields: custom_fields.merge('show_answers' => 'false'))
+      shown = trmnl.render(view: 'full', now:, mocks:, custom_fields: custom_fields.merge('show_answers' => 'true'))
+      expect(hidden).not_to have_text('Answers:')
+      expect(shown).to have_text('Answers:')
+      expect(shown).to have_no_overflow
+    end
+
+    it 'personalizes the title bar with child_name' do
+      screen = trmnl.render(view: 'full', now:, mocks:, custom_fields: custom_fields.merge('child_name' => 'Maya'))
+      expect(screen).to have_text("Maya's Math Board")
+      expect(screen).to have_no_overflow
+    end
+
     it 'renders cleanly at large text scale without overflow' do
-      screen = trmnl.render(view: 'full', text_scale: 'large', mocks:, custom_fields:)
-      expect(screen).to have_text('42')
+      screen = trmnl.render(view: 'full', text_scale: 'large', now:, mocks:, custom_fields:)
       expect(screen).to have_no_overflow
       expect(screen).to have_no_problems
     end
-
-    it 'hides secondary metrics when show_details is disabled' do
-      screen = trmnl.render(view: 'full', mocks:, custom_fields: custom_fields.merge('show_details' => 'false'))
-      expect(screen).to have_text('42')
-      expect(screen).not_to have_text('Metric 1')
-      expect(screen).to have_no_overflow
-    end
   end
-
-  # Optional pixel-for-pixel visual regression snapshot:
-  # Record once with `./bin/trmnlp test --update` (or the workflow's update_snapshots dispatch)
-  # and commit tests/snapshots/.
-  #
-  # it 'matches the recorded full-view snapshot' do
-  #   screen = trmnl.render(view: 'full', now: '2026-11-30T12:00:00Z', mocks:, custom_fields:)
-  #   expect(screen).to match_snapshot
-  # end
 end
