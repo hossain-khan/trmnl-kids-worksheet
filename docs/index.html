@@ -3,15 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TRMNL Kids Math Worksheet (K-2)</title>
-  <meta name="description" content="A calm, screen-free Montessori-inspired K-2 math worksheet and daily fun math facts recipe for TRMNL ePaper displays.">
+  <title>TRMNL Kids Math Worksheet (K-2) — Live Preview</title>
+  <meta name="description" content="Try the TRMNL Kids Math Worksheet (K-2) recipe live in your browser using TRMNL Framework 3.4 and live data.">
   <style>
     :root {
-      --bg: #fafafa;
+      color-scheme: light dark;
+      --bg: #f6f6f4;
       --surface: #ffffff;
       --ink: #111111;
-      --muted: #555555;
-      --border: #dddddd;
+      --muted: #525252;
+      --border: #d4d4d4;
+      --border-strong: #111111;
+      --brand: #1d4ed8;
+      --bezel: #18181b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --surface: #1b1b1f;
+        --ink: #f4f4f5;
+        --muted: #a1a1aa;
+        --border: #323238;
+        --border-strong: #e4e4e7;
+        --brand: #60a5fa;
+        --bezel: #09090b;
+      }
     }
     * { box-sizing: border-box; }
     body {
@@ -19,35 +35,250 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.5;
+      accent-color: var(--brand);
     }
     main {
-      max-width: 920px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 4rem;
+      padding: 2rem 1.25rem 4rem;
     }
     header {
-      border-bottom: 2px solid var(--ink);
+      border-bottom: 2px solid var(--border-strong);
       padding-bottom: 1.25rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
-    h1 { margin: 0 0 0.5rem; font-size: 2rem; letter-spacing: -0.02em; }
+    h1 { margin: 0 0 0.45rem; font-size: clamp(1.6rem, 3vw, 2.15rem); letter-spacing: -0.02em; }
     h2 { margin: 2.25rem 0 0.75rem; font-size: 1.25rem; }
-    p { margin: 0 0 1rem; color: var(--muted); }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    p { margin: 0 0 0.9rem; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-block: 0.75rem; }
     .badge {
       display: inline-block;
       padding: 0.2rem 0.6rem;
-      border: 1.5px solid var(--ink);
+      border: 1.5px solid var(--border-strong);
       border-radius: 4px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink);
       background: var(--surface);
     }
+    .links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+    a.btn, button.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.55rem 1.1rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font: inherit;
+      font-size: max(1rem, 0.95rem);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    a.btn.primary, button.btn.primary {
+      background: var(--border-strong);
+      color: var(--bg);
+    }
+    a.btn:focus-visible, button.btn:focus-visible, input:focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Live Playground Layout */
+    .playground {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .playground {
+        grid-template-columns: 310px minmax(0, 1fr);
+      }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+    .panel h2 {
+      margin: 0 0 1rem;
+      font-size: 1.05rem;
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0 0 1.15rem;
+    }
+    legend {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+      padding: 0;
+    }
+    .choice-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.85rem;
+    }
+    .choice-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .control-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 36px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 1.15rem;
+    }
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .field input[type="text"] {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+      padding: 0.55rem 0.75rem;
+      border: 1.5px solid #767676;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+    }
+    .field .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* Progressive enhancement fallback when accent-color is unsupported */
+    @supports not (accent-color: #1d4ed8) {
+      .control-label {
+        position: relative;
+        padding-inline-start: 1.75rem;
+      }
+      .control-label input[type="checkbox"],
+      .control-label input[type="radio"] {
+        position: absolute;
+        clip-path: inset(50%);
+        overflow: hidden;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        border: 0;
+        white-space: nowrap;
+      }
+      .control-label span::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1.1rem;
+        height: 1.1rem;
+        border: 2px solid #767676;
+        background: var(--surface);
+        border-radius: 3px;
+      }
+      .control-label input[type="radio"] + span::before {
+        border-radius: 50%;
+      }
+      .control-label input:checked + span::before {
+        background: var(--brand);
+        border-color: var(--brand);
+      }
+      .control-label input:focus-visible + span::before {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+    }
+
+    /* Live Device Bezel & Scaled Frame */
+    .stage-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .status-line {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .bezel-outer {
+      background: var(--bezel);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      min-height: 260px;
+      position: relative;
+    }
+    .viewport-scaler {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .viewport-scaler iframe {
+      border: 0;
+      display: block;
+      transform-origin: top left;
+      background: #ffffff;
+    }
+    .loading-pill {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(24, 24, 27, 0.78);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s ease;
+    }
+    .loading-pill[hidden] { display: none; }
+
+    /* Static Previews Fallback & Details */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1rem;
     }
     figure {
@@ -70,22 +301,8 @@
       color: var(--muted);
       text-align: center;
     }
-    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
-    a.btn {
-      display: inline-block;
-      padding: 0.55rem 1rem;
-      border: 1.5px solid var(--ink);
-      border-radius: 6px;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-    a.btn.primary { background: var(--ink); color: #ffffff; }
-    ul { padding-left: 1.25rem; color: var(--muted); }
-    li { margin-bottom: 0.4rem; }
     code {
-      background: #efefef;
+      background: var(--border);
       padding: 0.12rem 0.35rem;
       border-radius: 4px;
       font-size: 0.88em;
@@ -100,28 +317,169 @@
       <p>A calm, screen-free Montessori-inspired math practice board for Kindergarten through Grade 2 students on TRMNL ePaper displays.</p>
       <div class="badges">
         <span class="badge">Kindergarten &ndash; Grade 2</span>
+        <span class="badge">Live TRMNL Framework 3.4</span>
         <span class="badge">Zero API Keys</span>
-        <span class="badge">TRMNL OG &amp; TRMNL X</span>
-        <span class="badge">Framework 3.4</span>
+        <span class="badge">OG &amp; TRMNL X Ready</span>
       </div>
       <div class="links">
         <a class="btn primary" href="https://github.com/hossain-khan/trmnl-kids-worksheet">GitHub Repository</a>
-        <a class="btn" href="./data/content-bank.json">JSON Content Bank</a>
+        <a class="btn" href="./data/content-bank.json">Live JSON Content Bank</a>
       </div>
     </header>
 
-    <section>
-      <h2>What's on the Board</h2>
-      <ul>
-        <li><strong>Featured Visual or Word Challenge:</strong> Crisp line-art inline SVGs (ten-frames, counting shapes, analog clocks, number lines, dot arrays, number bonds, and polygons) that adapt cleanly to dark mode and themes.</li>
-        <li><strong>Quick Warm-Up Problems:</strong> 3&ndash;4 unique mental math drills tailored to your child's grade level and focus topics.</li>
-        <li><strong>Daily Fun Math Fact:</strong> Kid-friendly number and geometry facts rotated daily in your local timezone.</li>
-        <li><strong>Optional Subtle Answer Key:</strong> Hidden by default; toggleable in settings for independent self-checking.</li>
-      </ul>
+    <section aria-labelledby="playground-heading">
+      <div class="playground">
+        <form id="controls-form" class="panel" aria-labelledby="playground-heading">
+          <h2 id="playground-heading">Live Interactive Preview</h2>
+
+          <fieldset>
+            <legend>Device Size</legend>
+            <div class="choice-grid">
+              <label class="control-label" for="dev-x">
+                <input type="radio" id="dev-x" name="device" value="v2" checked>
+                <span>TRMNL X (Large)</span>
+              </label>
+              <label class="control-label" for="dev-og">
+                <input type="radio" id="dev-og" name="device" value="og_png">
+                <span>TRMNL OG (Medium)</span>
+              </label>
+              <label class="control-label" for="dev-sm">
+                <input type="radio" id="dev-sm" name="device" value="small">
+                <span>Small</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Layout View</legend>
+            <div class="choice-grid">
+              <label class="control-label" for="view-full">
+                <input type="radio" id="view-full" name="view" value="full" checked>
+                <span>Full</span>
+              </label>
+              <label class="control-label" for="view-hh">
+                <input type="radio" id="view-hh" name="view" value="half_horizontal">
+                <span>Half H</span>
+              </label>
+              <label class="control-label" for="view-hv">
+                <input type="radio" id="view-hv" name="view" value="half_vertical">
+                <span>Half V</span>
+              </label>
+              <label class="control-label" for="view-q">
+                <input type="radio" id="view-q" name="view" value="quadrant">
+                <span>Quadrant</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Grade Level</legend>
+            <div class="choice-grid">
+              <label class="control-label" for="grade-k">
+                <input type="radio" id="grade-k" name="grade_level" value="k">
+                <span>K</span>
+              </label>
+              <label class="control-label" for="grade-g1">
+                <input type="radio" id="grade-g1" name="grade_level" value="g1" checked>
+                <span>Grade 1</span>
+              </label>
+              <label class="control-label" for="grade-g2">
+                <input type="radio" id="grade-g2" name="grade_level" value="g2">
+                <span>Grade 2</span>
+              </label>
+              <label class="control-label" for="grade-mix">
+                <input type="radio" id="grade-mix" name="grade_level" value="mixed">
+                <span>K-2 Mix</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Focus Topics (blank = balanced mix)</legend>
+            <div class="choice-col">
+              <label class="control-label" for="topic-counting">
+                <input type="checkbox" id="topic-counting" name="focus_topics" value="counting">
+                <span>Counting &amp; Visuals</span>
+              </label>
+              <label class="control-label" for="topic-add-sub">
+                <input type="checkbox" id="topic-add-sub" name="focus_topics" value="add_sub">
+                <span>Addition &amp; Subtraction</span>
+              </label>
+              <label class="control-label" for="topic-patterns">
+                <input type="checkbox" id="topic-patterns" name="focus_topics" value="patterns">
+                <span>Patterns &amp; Logic</span>
+              </label>
+              <label class="control-label" for="topic-time">
+                <input type="checkbox" id="topic-time" name="focus_topics" value="time">
+                <span>Telling Time</span>
+              </label>
+              <label class="control-label" for="topic-word">
+                <input type="checkbox" id="topic-word" name="focus_topics" value="word_problems">
+                <span>Word Problems</span>
+              </label>
+              <label class="control-label" for="topic-shapes">
+                <input type="checkbox" id="topic-shapes" name="focus_topics" value="shapes">
+                <span>Shapes &amp; Comparing</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Display Options</legend>
+            <div class="choice-col">
+              <label class="control-label" for="opt-fact">
+                <input type="checkbox" id="opt-fact" name="show_fun_fact" checked>
+                <span>Show Daily Fun Math Fact</span>
+              </label>
+              <label class="control-label" for="opt-answers">
+                <input type="checkbox" id="opt-answers" name="show_answers">
+                <span>Show Subtle Answer Key</span>
+              </label>
+              <label class="control-label" for="opt-dark">
+                <input type="checkbox" id="opt-dark" name="dark_mode">
+                <span>Dark Mode</span>
+              </label>
+              <label class="control-label" for="opt-portrait">
+                <input type="checkbox" id="opt-portrait" name="portrait">
+                <span>Portrait Orientation</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="child-name">Child's Name (Optional)</label>
+            <input type="text" id="child-name" name="child_name" maxlength="24" placeholder="Maya" autocomplete="off" aria-describedby="child-name-hint">
+            <span id="child-name-hint" class="hint">Personalizes the title bar (e.g. Maya's Math Board).</span>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="refresh-btn" class="btn primary">New Problem Set</button>
+          </div>
+        </form>
+
+        <div class="panel stage-panel">
+          <div class="stage-header">
+            <strong id="stage-label">TRMNL X (Large) &middot; Full View</strong>
+            <span id="live-status" class="status-line" role="status" aria-live="polite">Loading TRMNL Framework 3.4 &amp; live data...</span>
+          </div>
+
+          <div id="bezel-outer" class="bezel-outer">
+            <div id="viewport-scaler" class="viewport-scaler">
+              <iframe id="trmnl-frame" title="Live TRMNL Kids Math Worksheet preview"></iframe>
+            </div>
+            <div id="loading-pill" class="loading-pill">Loading TRMNL Framework 3.4...</div>
+          </div>
+
+          <p class="status-line">
+            Rendered directly in your browser using TRMNL's official CDN Framework (<code>trmnl.com/css/latest/plugins.css</code> &amp; <code>plugins.js</code>), live <code>./data/content-bank.json</code>, and the exact production <code>src/transform.js</code> generator.
+          </p>
+        </div>
+      </div>
     </section>
 
     <section>
-      <h2>TRMNL X (Large) &amp; TRMNL OG (Medium) Previews</h2>
+      <h2>Device-Captured Reference Renders</h2>
+      <p>Verified in CI with headless Firefox &amp; ImageMagick quantization via <code>trmnlp test</code>.</p>
       <div class="grid">
         <figure>
           <img src="./assets/demo/preview-x-full.png" alt="TRMNL X Full Layout Preview">
@@ -129,7 +487,7 @@
         </figure>
         <figure>
           <img src="./assets/demo/preview-full.png" alt="TRMNL OG Full Layout Preview">
-          <figcaption>TRMNL OG &mdash; Full View (800&times;480)</figcaption>
+          <figcaption>TRMNL OG &mdash; Full View (800&times;480 1-bit)</figcaption>
         </figure>
         <figure>
           <img src="./assets/demo/preview-x-half-vertical.png" alt="TRMNL X Half Vertical Preview">
@@ -141,11 +499,369 @@
         </figure>
       </div>
     </section>
-
-    <section>
-      <h2>Public Data Endpoint</h2>
-      <p>This plugin polls <code>./data/content-bank.json</code> hosted on GitHub Pages with a built-in fallback generator inside <code>src/transform.js</code>.</p>
-    </section>
   </main>
+
+  <!-- Reuse the exact production serverless transform generator -->
+  <script src="./src/transform.js"></script>
+  <script>
+    (function () {
+      const DEVICES = {
+        v2: {
+          label: "TRMNL X (Large)",
+          width: 1040,
+          height: 780,
+          classes: "screen--v2 screen--lg screen--4bit screen--fonts-trmnl"
+        },
+        og_png: {
+          label: "TRMNL OG (Medium)",
+          width: 800,
+          height: 480,
+          classes: "screen--og_png screen--md screen--1bit screen--fonts-trmnl"
+        },
+        small: {
+          label: "Small (screen--sm)",
+          width: 800,
+          height: 480,
+          classes: "screen--amazon_kindle_2024 screen--sm screen--4bit screen--fonts-trmnl"
+        }
+      };
+
+      const VIEW_LABELS = {
+        full: "Full View",
+        half_horizontal: "Half Horizontal",
+        half_vertical: "Half Vertical",
+        quadrant: "Quadrant"
+      };
+
+      const TITLE_ICON_SVG =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="3" y="3" width="18" height="18" rx="3"/>' +
+        '<path d="M8 9h4M10 7v4M14 9h2M8 15h8M14 13l2 2"/>' +
+        "</svg>";
+      const TITLE_ICON_URI = "data:image/svg+xml;base64," + btoa(TITLE_ICON_SVG);
+
+      const form = document.getElementById("controls-form");
+      const refreshBtn = document.getElementById("refresh-btn");
+      const frame = document.getElementById("trmnl-frame");
+      const bezelOuter = document.getElementById("bezel-outer");
+      const scaler = document.getElementById("viewport-scaler");
+      const loadingPill = document.getElementById("loading-pill");
+      const stageLabel = document.getElementById("stage-label");
+      const liveStatus = document.getElementById("live-status");
+
+      let contentBank = {};
+      let contentSourceLabel = "built-in fallback";
+      let seedOffset = 0;
+      let frameReady = false;
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getState() {
+        const fd = new FormData(form);
+        return {
+          device: fd.get("device") || "v2",
+          view: fd.get("view") || "full",
+          grade_level: fd.get("grade_level") || "g1",
+          focus_topics: fd.getAll("focus_topics"),
+          show_fun_fact: document.getElementById("opt-fact").checked,
+          show_answers: document.getElementById("opt-answers").checked,
+          dark_mode: document.getElementById("opt-dark").checked,
+          portrait: document.getElementById("opt-portrait").checked,
+          child_name: (fd.get("child_name") || "").trim()
+        };
+      }
+
+      function renderTitleBar(title, instance) {
+        return (
+          '<div class="title_bar">' +
+          '<img class="image image--adaptive" src="' + TITLE_ICON_URI + '" alt="' + esc(title) + '">' +
+          '<span class="title">' + esc(title) + "</span>" +
+          (instance ? '<span class="instance">' + esc(instance) + "</span>" : "") +
+          "</div>"
+        );
+      }
+
+      function renderWarmupItem(item, compact) {
+        if (compact) {
+          return (
+            '<div class="item"><div class="meta"><span class="index">' + esc(item.index) + "</span></div>" +
+            '<div class="content"><span class="title title--small md:title--small lg:title--xlarge" data-clamp="1">' + esc(item.prompt) + "</span></div></div>"
+          );
+        }
+        return (
+          '<div class="item"><div class="meta"><span class="index">' + esc(item.index) + "</span></div>" +
+          '<div class="content">' +
+          '<span class="title title--small md:title--base lg:title--xlarge" data-clamp="1">' + esc(item.prompt) + "</span>" +
+          (item.topic ? '<span class="label label--small label--gray 1bit:text--black md:label--small lg:label--large">' + esc(item.topic) + "</span>" : "") +
+          "</div></div>"
+        );
+      }
+
+      function renderViewMarkup(view, data, state) {
+        const f = data.featured || {};
+        const warmups = Array.isArray(data.warmups) ? data.warmups : [];
+        const resolvedTitle = state.child_name ? state.child_name + "'s Math Board" : "Kids Math Worksheet";
+        const resolvedGrade = data.grade_label || "Grade 1";
+        const resolvedInstance = data.date_label ? resolvedGrade + " \u00b7 " + data.date_label : resolvedGrade;
+
+        if (view === "full") {
+          const imgClass = f.is_wide_visual
+            ? "image image--adaptive h--20 md:h--28 lg:h--44 w--auto w--max-full"
+            : "image image--adaptive h--24 md:h--32 lg:h--56 w--auto w--max-full";
+          return (
+            '<div class="layout layout--col gap--small lg:gap--medium">' +
+              '<div class="grid gap--medium lg:gap--large w--full stretch">' +
+                '<div class="col--span-7 flex flex--col flex--center gap--small lg:gap--medium text--center">' +
+                  '<div class="flex flex--row flex--center gap--xsmall lg:gap--small">' +
+                    '<span class="label label--primary label--small md:label--base lg:label--xlarge">' + esc(f.topic_label || "Challenge") + "</span>" +
+                    '<span class="label label--outline label--small md:label--base lg:label--xlarge">' + esc(resolvedGrade) + "</span>" +
+                  "</div>" +
+                  (f.svg_data_uri ? '<div class="flex flex--center py--1 lg:py--2"><img class="' + imgClass + '" src="' + esc(f.svg_data_uri) + '" alt="' + esc(f.topic_label) + '"></div>' : "") +
+                  '<span class="title title--small md:title--base lg:title--xxlarge" data-clamp="3">' + esc(f.prompt) + "</span>" +
+                  (f.equation ? '<span class="value value--base md:value--large lg:value--xxxlarge value--tnums" data-fit-value="true">' + esc(f.equation) + "</span>" : "") +
+                  (f.hint ? '<span class="description md:description--base lg:description--xlarge" data-clamp="2">Hint: ' + esc(f.hint) + "</span>" : "") +
+                "</div>" +
+                '<div class="col--span-5 flex flex--col flex--center-y gap--xsmall lg:gap--medium">' +
+                  '<span class="label label--inverted label--small md:label--base lg:label--xlarge">QUICK WARM-UPS</span>' +
+                  '<div class="flex flex--col gap--xsmall lg:gap--medium w--full">' +
+                    warmups.slice(0, 4).map(function (w) { return renderWarmupItem(w, false); }).join("") +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+              (state.show_fun_fact && data.fun_fact
+                ? '<div class="divider"></div><div class="flex flex--row flex--center-y gap--small lg:gap--medium w--full">' +
+                  '<span class="label label--success label--small md:label--base lg:label--xlarge">FACT</span>' +
+                  '<span class="description md:description--base lg:description--xlarge stretch" data-clamp="2">' + esc(data.fun_fact) + "</span></div>"
+                : "") +
+              (state.show_answers && data.answer_summary
+                ? '<div class="flex flex--row flex--right w--full"><span class="label label--small label--gray 1bit:text--black lg:label--large" data-clamp="1">Answers: ' + esc(data.answer_summary) + "</span></div>"
+                : "") +
+            "</div>" +
+            renderTitleBar(resolvedTitle, resolvedInstance)
+          );
+        }
+
+        if (view === "half_horizontal") {
+          const imgClass = f.is_wide_visual
+            ? "image image--adaptive h--16 md:h--20 lg:h--32 w--auto w--max-full"
+            : "image image--adaptive h--16 md:h--24 lg:h--40 w--auto w--max-full";
+          return (
+            '<div class="layout layout--row gap--medium">' +
+              '<div class="grid gap--medium lg:gap--large w--full">' +
+                '<div class="col--span-7 flex flex--row flex--center-y gap--small lg:gap--medium">' +
+                  (f.svg_data_uri ? '<img class="' + imgClass + '" src="' + esc(f.svg_data_uri) + '" alt="' + esc(f.topic_label) + '">' : "") +
+                  '<div class="flex flex--col flex--center-y gap--xsmall lg:gap--small stretch">' +
+                    '<span class="label label--primary label--small md:label--base lg:label--large">' + esc(f.topic_label || "Challenge") + "</span>" +
+                    '<span class="title title--small md:title--small lg:title--xlarge" data-clamp="2">' + esc(f.prompt) + "</span>" +
+                    (f.equation ? '<span class="value value--small md:value--base lg:value--xlarge value--tnums" data-fit-value="true">' + esc(f.equation) + "</span>" : "") +
+                  "</div>" +
+                "</div>" +
+                '<div class="col--span-5 flex flex--col flex--center-y gap--xsmall lg:gap--medium">' +
+                  warmups.slice(0, 3).map(function (w) { return renderWarmupItem(w, true); }).join("") +
+                "</div>" +
+              "</div>" +
+            "</div>" +
+            renderTitleBar(resolvedTitle, resolvedInstance)
+          );
+        }
+
+        if (view === "half_vertical") {
+          const imgClass = f.is_wide_visual
+            ? "image image--adaptive h--20 md:h--24 lg:h--40 w--auto w--max-full"
+            : "image image--adaptive h--24 md:h--32 lg:h--52 w--auto w--max-full";
+          return (
+            '<div class="layout layout--col gap--small lg:gap--medium">' +
+              '<div class="flex flex--col flex--center gap--xsmall lg:gap--medium stretch text--center">' +
+                '<span class="label label--primary label--small md:label--base lg:label--xlarge">' + esc(f.topic_label || "Challenge") + "</span>" +
+                (f.svg_data_uri ? '<img class="' + imgClass + '" src="' + esc(f.svg_data_uri) + '" alt="' + esc(f.topic_label) + '">' : "") +
+                '<span class="title title--small md:title--base lg:title--xlarge" data-clamp="2">' + esc(f.prompt) + "</span>" +
+                (f.equation ? '<span class="value value--small md:value--large lg:value--xxlarge value--tnums" data-fit-value="true">' + esc(f.equation) + "</span>" : "") +
+              "</div>" +
+              '<div class="divider"></div>' +
+              '<div class="flex flex--col gap--xsmall lg:gap--medium w--full">' +
+                warmups.slice(0, 3).map(function (w) { return renderWarmupItem(w, true); }).join("") +
+              "</div>" +
+            "</div>" +
+            renderTitleBar(resolvedTitle, resolvedInstance)
+          );
+        }
+
+        // quadrant
+        const imgClass = f.is_wide_visual
+          ? "image image--adaptive h--16 md:h--20 lg:h--32 w--auto w--max-full"
+          : "image image--adaptive h--16 md:h--24 lg:h--40 w--auto w--max-full";
+        return (
+          '<div class="layout layout--col layout--center gap--xsmall lg:gap--small">' +
+            '<div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center">' +
+              (f.svg_data_uri
+                ? '<img class="' + imgClass + '" src="' + esc(f.svg_data_uri) + '" alt="' + esc(f.topic_label) + '">'
+                : '<span class="label label--primary label--small md:label--base lg:label--xlarge">' + esc(f.topic_label || "Challenge") + "</span>") +
+              (f.equation
+                ? '<span class="value value--small md:value--base lg:value--xxlarge value--tnums" data-fit-value="true">' + esc(f.equation) + "</span>" +
+                  '<span class="description md:description--base lg:description--xlarge" data-clamp="1">' + esc(f.prompt) + "</span>"
+                : '<span class="title title--small md:title--small lg:title--xlarge" data-clamp="2">' + esc(f.prompt) + "</span>") +
+            "</div>" +
+          "</div>" +
+          renderTitleBar(resolvedTitle, "")
+        );
+      }
+
+      function computeDimensions(dev, view, portrait) {
+        const screenW = portrait ? dev.height : dev.width;
+        const screenH = portrait ? dev.width : dev.height;
+        let cropW = screenW;
+        let cropH = screenH;
+        if (view === "half_horizontal") cropH = Math.round(screenH / 2);
+        if (view === "half_vertical") cropW = Math.round(screenW / 2);
+        if (view === "quadrant") {
+          cropW = Math.round(screenW / 2);
+          cropH = Math.round(screenH / 2);
+        }
+        return { screenW: screenW, screenH: screenH, cropW: cropW, cropH: cropH };
+      }
+
+      function applyScale(dims) {
+        const availableW = Math.max(240, bezelOuter.clientWidth - 32);
+        const maxH = 620;
+        const scale = Math.min(1, availableW / dims.cropW, maxH / dims.cropH);
+        scaler.style.width = Math.round(dims.cropW * scale) + "px";
+        scaler.style.height = Math.round(dims.cropH * scale) + "px";
+        frame.style.width = dims.screenW + "px";
+        frame.style.height = dims.screenH + "px";
+        frame.style.transform = "scale(" + scale.toFixed(4) + ")";
+      }
+
+      function renderLive() {
+        if (!frameReady) return;
+        const state = getState();
+        const dev = DEVICES[state.device] || DEVICES.v2;
+        const dims = computeDimensions(dev, state.view, state.portrait);
+        const nowSec = Math.floor(Date.now() / 1000) + seedOffset * 60;
+        const utcOffset = -new Date().getTimezoneOffset() * 60;
+
+        const payload = Object.assign({}, contentBank, {
+          trmnl: {
+            user: { utc_offset: utcOffset },
+            system: { timestamp_utc: nowSec },
+            plugin_settings: {
+              instance_name: "Kids Math Worksheet",
+              custom_fields_values: {
+                grade_level: state.grade_level,
+                focus_topics: state.focus_topics,
+                show_fun_fact: state.show_fun_fact ? "true" : "false",
+                show_answers: state.show_answers ? "true" : "false",
+                child_name: state.child_name
+              }
+            }
+          }
+        });
+
+        const data = window.run(payload);
+        const screenClasses = [
+          "screen",
+          dev.classes,
+          state.portrait ? "screen--portrait" : "",
+          state.dark_mode ? "screen--dark-mode" : ""
+        ].filter(Boolean).join(" ");
+
+        const doc = frame.contentDocument;
+        const root = doc && doc.getElementById("trmnl-root");
+        if (!root) return;
+
+        root.innerHTML =
+          '<div class="' + screenClasses + '">' +
+            '<div class="view view--' + state.view + '">' +
+              renderViewMarkup(state.view, data, state) +
+            "</div>" +
+          "</div>";
+
+        applyScale(dims);
+        if (typeof frame.contentWindow.terminalize === "function") {
+          frame.contentWindow.terminalize();
+        }
+
+        stageLabel.textContent =
+          dev.label + " \u00b7 " + VIEW_LABELS[state.view] +
+          (state.portrait ? " \u00b7 Portrait" : "") +
+          (state.dark_mode ? " \u00b7 Dark" : "");
+        liveStatus.textContent =
+          "Live TRMNL Framework 3.4 (" + contentSourceLabel + ") \u00b7 Challenge: " +
+          (data.featured && data.featured.topic_label ? data.featured.topic_label : "Ready");
+      }
+
+      function initFrame() {
+        const shellHtml =
+          '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
+          '<link rel="preconnect" href="https://fonts.googleapis.com">' +
+          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+          '<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">' +
+          '<link rel="stylesheet" href="https://trmnl.com/css/latest/plugins.css">' +
+          '<style>html,body{margin:0;padding:0;overflow:hidden;background:#fff;}</style>' +
+          '<script type="module" src="https://trmnl.com/js/latest/plugins.js"></' + "script>" +
+          '</head><body class="environment trmnl"><div id="trmnl-root"></div></body></html>';
+
+        frame.addEventListener("load", function () {
+          let tries = 0;
+          (function waitReady() {
+            if (frame.contentWindow && typeof frame.contentWindow.terminalize === "function") {
+              frameReady = true;
+              loadingPill.hidden = true;
+              renderLive();
+              return;
+            }
+            if (++tries > 120) {
+              frameReady = true;
+              loadingPill.hidden = true;
+              renderLive();
+              return;
+            }
+            setTimeout(waitReady, 50);
+          })();
+        });
+
+        frame.srcdoc = shellHtml;
+      }
+
+      form.addEventListener("change", renderLive);
+      document.getElementById("child-name").addEventListener("input", renderLive);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        seedOffset += 1;
+        renderLive();
+      });
+      refreshBtn.addEventListener("click", function () {
+        seedOffset += 1;
+        renderLive();
+      });
+      window.addEventListener("resize", function () {
+        if (!frameReady) return;
+        const state = getState();
+        const dev = DEVICES[state.device] || DEVICES.v2;
+        applyScale(computeDimensions(dev, state.view, state.portrait));
+      });
+
+      fetch("./data/content-bank.json")
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (json) {
+          contentBank = json;
+          const factsCount = Array.isArray(json.fun_facts) ? json.fun_facts.length : 0;
+          contentSourceLabel = factsCount + " live facts loaded";
+        })
+        .catch(function () {
+          contentSourceLabel = "built-in fallback";
+        })
+        .finally(initFrame);
+    })();
+  </script>
 </body>
 </html>
