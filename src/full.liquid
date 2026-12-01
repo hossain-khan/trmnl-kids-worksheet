@@ -1,56 +1,70 @@
 {% comment %}
-  ============================================================================
-  FULL.LIQUID - Full-screen Layout Template (800x480 OG / 1040x780 X)
-  ============================================================================
-  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Usable Content Height: ~320px on OG (with title_bar)
-
-  Best For:
-  - Detailed dashboard displays with hero metrics + supporting items
-  - Side-by-side Grid splits (e.g., 8/4 or 3-column metrics)
-  - Full-screen tables, lists, or TRMNLCharts / TRMNLMaps visualizations
-
-  Hard Rules Followed:
-  - Do NOT wrap in `<div class="view">` (platform provides Screen and View)
-  - `<div class="layout">` and `<div class="title_bar">` are siblings
-  - Zero inline `style="..."` attributes and zero emojis (ePaper safe)
-  - Scales cleanly from TRMNL OG to TRMNL X via `md:` / `lg:` prefixes
-  ============================================================================
+  FULL.LIQUID — Kids Math Worksheet (800x480 OG / 1040x780 X)
+  12-col workbook canvas: Featured Challenge + Visual (col--span-7) | Quick Warm-Ups (col--span-5)
+  Optional Daily Fun Math Fact + Optional Subtle Answer Key at bottom.
 {% endcomment %}
 
-<div class="layout layout--col gap--medium">
+<div class="layout layout--col gap--small lg:gap--medium">
   {% if has_data %}
 
-  {% comment %} Top Hero Section: Primary Value + Status Badge {% endcomment %}
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center">
-    {% render "status_badge", status: status, message: status_label %}
-    <span class="value value--xxlarge md:value--xxxlarge lg:value--giga value--tnums" data-fit-value="true">
-      {{ value | default: "42" }}
-    </span>
-    <span class="title title--base lg:title--xlarge">
-      {{ title | default: "Example Value" }}
-    </span>
-    {% if status_description %}
-    <span class="description lg:description--large" data-clamp="2">
-      {{ status_description }}
-    </span>
-    {% endif %}
+  <div class="grid gap--medium lg:gap--large w--full stretch">
+    {% comment %} Left 7 columns: Featured Visual / Word Challenge {% endcomment %}
+    <div class="col--span-7 flex flex--col flex--center gap--small lg:gap--medium text--center">
+      <div class="flex flex--row flex--center gap--xsmall">
+        <span class="label label--primary lg:label--large">{{ featured.topic_label | default: "Challenge" }}</span>
+        <span class="label label--outline lg:label--large">{{ resolved_grade }}</span>
+      </div>
+
+      {% if featured.svg_data_uri and featured.svg_data_uri != "" %}
+      <div class="flex flex--center py--1">
+        <img class="image image--adaptive" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
+      </div>
+      {% endif %}
+
+      <span class="title title--base lg:title--xlarge" data-clamp="3">
+        {{ featured.prompt }}
+      </span>
+
+      {% if featured.equation and featured.equation != "" %}
+      <span class="value value--large lg:value--xxlarge value--tnums" data-fit-value="true">
+        {{ featured.equation }}
+      </span>
+      {% endif %}
+
+      {% if featured.hint and featured.hint != "" %}
+      <span class="description lg:description--large" data-clamp="2">
+        Hint: {{ featured.hint }}
+      </span>
+      {% endif %}
+    </div>
+
+    {% comment %} Right 5 columns: Quick Warm-Up Problems {% endcomment %}
+    <div class="col--span-5 flex flex--col flex--center-y gap--xsmall lg:gap--small">
+      <span class="label label--inverted lg:label--large">QUICK WARM-UPS</span>
+      <div class="flex flex--col gap--xsmall lg:gap--small w--full">
+        {% for item in warmups limit:4 %}
+          {% render "warmup_item", index: item.index, prompt: item.prompt, topic: item.topic %}
+        {% endfor %}
+      </div>
+    </div>
   </div>
 
-  {% if show_details %}
-  {% comment %} Visual separator using Framework divider component {% endcomment %}
+  {% if show_fun_fact and fun_fact and fun_fact != "" %}
   <div class="divider"></div>
+  <div class="flex flex--row flex--center-y gap--small w--full">
+    <span class="label label--success lg:label--large">FACT</span>
+    <span class="description lg:description--large stretch" data-clamp="2">{{ fun_fact }}</span>
+  </div>
+  {% endif %}
 
-  {% comment %} Bottom Supporting Metrics using 3-Column Grid and `.item` pattern {% endcomment %}
-  <div class="grid grid--cols-3 gap--medium">
-    {% render "metric_item", value: detail_1, label: "Metric 1", index: "1" %}
-    {% render "metric_item", value: detail_2, label: "Metric 2", index: "2" %}
-    {% render "metric_item", value: detail_3, label: "Metric 3", index: "3" %}
+  {% if show_answers and answer_summary and answer_summary != "" %}
+  <div class="flex flex--row flex--right w--full">
+    <span class="label label--small label--gray 1bit:text--black lg:label--base" data-clamp="1">Answers: {{ answer_summary }}</span>
   </div>
   {% endif %}
 
   {% else %}
-    {% render "error_state", size: "full" %}
+    {% render "error_state" %}
   {% endif %}
 </div>
 

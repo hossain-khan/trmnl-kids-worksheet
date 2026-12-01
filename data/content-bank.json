@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "fun_facts": [
+    { "id": "zero_roman", "text": "Zero is the only number that cannot be written in Roman numerals." },
+    { "id": "circle_sides", "text": "A circle has zero corners and zero straight sides — just one smooth curve!" },
+    { "id": "forty_alpha", "text": "The word FORTY is the only number whose letters are in alphabetical order." },
+    { "id": "honeycomb_hex", "text": "Honeybees build honeycombs with hexagons because 6-sided shapes fit with no gaps." },
+    { "id": "ten_fingers", "text": "We count in groups of 10 because humans have 10 fingers!" },
+    { "id": "even_plus_even", "text": "An even number plus an even number ALWAYS makes another even number." },
+    { "id": "odd_plus_odd", "text": "An odd number plus an odd number ALWAYS makes an even number!" },
+    { "id": "octopus_legs", "text": "An octopus has 8 arms, and 2 octopuses together have 16 arms." },
+    { "id": "spider_legs", "text": "Insects have 6 legs, while spiders have 8 legs — that is 2 more legs!" },
+    { "id": "triangle_strong", "text": "A triangle is the strongest shape in building bridges because it cannot squish flat." },
+    { "id": "square_rect", "text": "Every square is also a rectangle, because it has 4 square corners!" },
+    { "id": "clock_sixty", "text": "There are 60 minutes in 1 hour and 24 hours in 1 full day." },
+    { "id": "week_days", "text": "One week has 7 days, so 2 weeks always have 14 days." },
+    { "id": "year_months", "text": "A year has 12 months, and half a year is 6 months." },
+    { "id": "hundred_cent", "text": "The word century means 100 years, and 100 cents make 1 whole dollar." },
+    { "id": "skip_fives", "text": "Every number you say when skip counting by 5s ends in either 0 or 5!" },
+    { "id": "skip_tens", "text": "Skip counting by 10s only changes the tens digit — the ones digit stays the same." },
+    { "id": "add_order", "text": "When you add two numbers, switching their order always gives the exact same sum!" },
+    { "id": "zero_magic", "text": "Adding 0 to any number keeps it the same — zero is math's invisible helper." },
+    { "id": "dice_seven", "text": "Opposite sides on a standard number die always add up to 7." },
+    { "id": "snowflake_six", "text": "Real snowflakes almost always have 6 symmetrical points!" },
+    { "id": "starfish_five", "text": "Most sea stars have 5 arms — 3 sea stars together have 15 arms." },
+    { "id": "palindrome_11", "text": "Numbers like 11, 22, and 33 read the exact same forwards and backwards." },
+    { "id": "dozen_12", "text": "A dozen means 12, and half a dozen means 6!" }
+  ],
+  "word_problems": {
+    "k": [
+      { "prompt": "Mia has 4 red apples and 3 green apples. How many apples in all?", "answer": "7" },
+      { "prompt": "Leo sees 6 ducks in a pond. 2 ducks fly away. How many ducks are left?", "answer": "4" },
+      { "prompt": "Sam has 5 toy cars and gets 4 more. How many toy cars does Sam have?", "answer": "9" },
+      { "prompt": "Ava picked 8 flowers and gave 3 to Mom. How many flowers are left?", "answer": "5" },
+      { "prompt": "There are 3 cats on a rug and 5 cats on a sofa. How many cats in all?", "answer": "8" },
+      { "prompt": "Noah had 7 grapes and ate 2 of them. How many grapes are left?", "answer": "5" },
+      { "prompt": "Zoe stacked 6 blue blocks and 4 yellow blocks. How many blocks in all?", "answer": "10" },
+      { "prompt": "Ben has 9 stickers and gives 4 to his friend. How many stickers are left?", "answer": "5" },
+      { "prompt": "2 birds sit on a branch. 6 more birds land. How many birds are there now?", "answer": "8" },
+      { "prompt": "Eli baked 10 cookies and shared 3. How many cookies are left?", "answer": "7" }
+    ],
+    "g1": [
+      { "prompt": "Maya read 8 pages before dinner and 7 pages after. How many pages in all?", "answer": "15" },
+      { "prompt": "There are 16 crayons in a box. 7 are broken. How many are not broken?", "answer": "9" },
+      { "prompt": "Owen collected 9 shells on Monday and 5 more on Tuesday. How many shells total?", "answer": "14" },
+      { "prompt": "A bus had 18 kids on it. 6 kids got off at the park. How many stayed on?", "answer": "12" },
+      { "prompt": "Lily has 6 markers. She needs 14 for her class. How many more does she need?", "answer": "8" },
+      { "prompt": "Kai saw 12 squirrels in a tree and 5 on the grass. How many squirrels in all?", "answer": "17" },
+      { "prompt": "Nora picked 15 berries and ate 6 of them. How many berries are left?", "answer": "9" },
+      { "prompt": "There are 7 red balloons, 4 blue balloons, and 3 yellow ones. How many total?", "answer": "14" },
+      { "prompt": "Max scored 11 points in game one and 8 points in game two. What is his total?", "answer": "19" },
+      { "prompt": "A baker made 20 muffins and sold 9. How many muffins are left?", "answer": "11" }
+    ],
+    "g2": [
+      { "prompt": "A library shelf has 34 storybooks and 25 science books. How many books in all?", "answer": "59" },
+      { "prompt": "Sofia had 62 stickers and gave 18 to her brother. How many stickers are left?", "answer": "44" },
+      { "prompt": "There are 4 bags with 5 oranges in each bag. How many oranges are there in all?", "answer": "20" },
+      { "prompt": "Liam walked 27 minutes in the morning and 16 in the afternoon. How many total?", "answer": "43" },
+      { "prompt": "A garden has 3 rows of 6 sunflowers. How many sunflowers are growing?", "answer": "18" },
+      { "prompt": "Chloe saved 45 dollars and earned 28 more. How many dollars does she have now?", "answer": "73" },
+      { "prompt": "A train carried 80 riders. 35 got off at the first stop. How many stayed on?", "answer": "45" },
+      { "prompt": "5 friends each brought 4 pencils to art club. How many pencils in all?", "answer": "20" },
+      { "prompt": "A puzzle has 90 pieces. Ethan placed 54 pieces. How many pieces are left?", "answer": "36" },
+      { "prompt": "A pet shop has 29 goldfish and 17 guppies. How many fish are in the tank?", "answer": "46" }
+    ]
+  }
+}

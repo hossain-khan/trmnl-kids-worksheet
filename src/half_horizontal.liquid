@@ -1,45 +1,34 @@
 {% comment %}
-  ============================================================================
-  HALF_HORIZONTAL.LIQUID - Half-size Horizontal Banner (800x240)
-  ============================================================================
-  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Mashup Slot: Top or bottom half of a 1Tx1B stacked mashup
-  Usable Content Height: ~144px on OG (wide and shallow banner)
-
-  View Adaptation Strategy (Section 15 of Template Guide):
-  - Very wide (800px), very shallow (~144px height).
-  - Columnize everything horizontally using `grid` with `col--span-{N}` or
-    `grid--cols-{N}`. Avoid vertical stacking so content does not overflow.
-  ============================================================================
+  HALF_HORIZONTAL.LIQUID — Kids Math Worksheet (800x240)
+  Side-by-side banner: Featured Challenge + Compact Visual (col--span-7) | 3 Compact Warm-Ups (col--span-5)
 {% endcomment %}
 
 <div class="layout layout--row gap--medium">
   {% if has_data %}
 
-  {% comment %}
-    12-column proportional Grid split:
-    - Left 5 columns: Hero metric
-    - Right 7 columns: 3 side-by-side detail items
-  {% endcomment %}
-  <div class="grid gap--medium w--full">
-    <div class="col--span-5 flex flex--col flex--center-y gap--xsmall">
-      <span class="value value--large md:value--xlarge lg:value--xxxlarge value--tnums" data-fit-value="true">
-        {{ value | default: "42" }}
-      </span>
-      <span class="title title--small lg:title--large">
-        {{ title | default: "Example Value" }}
-      </span>
+  <div class="grid gap--medium lg:gap--large w--full">
+    <div class="col--span-7 flex flex--row flex--center-y gap--small lg:gap--medium">
+      {% if featured.svg_data_uri and featured.svg_data_uri != "" %}
+      <img class="image image--adaptive image--small" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
+      {% endif %}
+      <div class="flex flex--col flex--center-y gap--xsmall stretch">
+        <span class="label label--primary lg:label--base">{{ featured.topic_label | default: "Challenge" }}</span>
+        <span class="title title--small lg:title--large" data-clamp="2">{{ featured.prompt }}</span>
+        {% if featured.equation and featured.equation != "" %}
+        <span class="value value--small md:value--base lg:value--large value--tnums" data-fit-value="true">{{ featured.equation }}</span>
+        {% endif %}
+      </div>
     </div>
 
-    <div class="col--span-7 grid grid--cols-3 gap--small lg:gap--medium">
-      {% render "metric_item", value: detail_1, label: "Metric 1" %}
-      {% render "metric_item", value: detail_2, label: "Metric 2" %}
-      {% render "metric_item", value: detail_3, label: "Metric 3" %}
+    <div class="col--span-5 flex flex--col flex--center-y gap--xsmall">
+      {% for item in warmups limit:3 %}
+        {% render "warmup_item_compact", index: item.index, prompt: item.prompt %}
+      {% endfor %}
     </div>
   </div>
 
   {% else %}
-    {% render "error_state", size: "half_horizontal" %}
+    {% render "error_state" %}
   {% endif %}
 </div>
 

@@ -1,33 +1,32 @@
 {% comment %}
-  ============================================================================
-  QUADRANT.LIQUID - Quarter-size Postcard Layout (400x240)
-  ============================================================================
-  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Mashup Slot: One quarter of a 2x2 mashup (or cell in a 3x3 fluid mashup)
-  Usable Content Height: ~144px on OG (400px wide)
-
-  View Adaptation Strategy (Section 15 of Template Guide):
-  - Pick the ONE most important metric and display it clearly.
-  - Ruthlessly cut secondary metrics, long descriptions, and legends.
-  - Framework 3.4 automatically renders `.title_bar` in compact mode inside
-    mashup views.
-  ============================================================================
+  QUADRANT.LIQUID — Kids Math Worksheet (400x240)
+  Flashcard: Single Featured Challenge + Compact Visual when applicable.
 {% endcomment %}
 
 <div class="layout layout--col layout--center gap--xsmall lg:gap--small">
   {% if has_data %}
 
   <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center">
-    <span class="value value--large md:value--xlarge lg:value--xxxlarge value--tnums" data-fit-value="true">
-      {{ value | default: "42" }}
+    {% if featured.svg_data_uri and featured.svg_data_uri != "" %}
+    <img class="image image--adaptive image--small" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
+    {% else %}
+    <span class="label label--primary lg:label--large">{{ featured.topic_label | default: "Challenge" }}</span>
+    {% endif %}
+
+    {% if featured.equation and featured.equation != "" %}
+    <span class="value value--base md:value--large lg:value--xlarge value--tnums" data-fit-value="true">
+      {{ featured.equation }}
     </span>
-    <span class="label lg:label--large">
-      {{ title | default: "Quick Stats" }}
+    <span class="description lg:description--large" data-clamp="1">{{ featured.prompt }}</span>
+    {% else %}
+    <span class="title title--small md:title--base lg:title--large" data-clamp="2">
+      {{ featured.prompt }}
     </span>
+    {% endif %}
   </div>
 
   {% else %}
-    {% render "error_state", size: "quadrant" %}
+    {% render "error_state" %}
   {% endif %}
 </div>
 
