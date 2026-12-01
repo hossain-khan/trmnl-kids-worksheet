@@ -53,17 +53,33 @@ Requires Docker (recommended via [`bin/trmnlp`](bin/trmnlp)) or Ruby 4.0+ (`gem 
 
 ```bash
 # Start live-reload local preview at http://localhost:4567
+# Polls the live GitHub Pages JSON endpoint and runs src/transform.js locally in Node 24
 ./bin/trmnlp serve
 
 # Run all 36 official TRMNL static lint checks
 ./bin/trmnlp lint
 
 # Run headless Firefox RSpec tests across Small, Medium (OG), and Large (TRMNL X) devices
+# (Mocks the polling URL from local data/content-bank.json so tests run offline & deterministically)
 ./bin/trmnlp test --report report
 
 # Render static HTML + PNG snapshots into _build/
 ./bin/trmnlp build --png
 ```
+
+## 🚀 Deploying & Syncing to TRMNL
+
+1. **Authenticate once** with your TRMNL account API key (saved to `~/.config/trmnlp/config.yml`):
+   ```bash
+   ./bin/trmnlp login
+   ```
+2. **Push the plugin** (`src/settings.yml`, `src/transform.js`, and `src/*.liquid`) directly to your TRMNL account:
+   ```bash
+   ./bin/trmnlp push
+   ```
+3. **Avoid duplicate plugins on subsequent pushes:** The first `push` creates a new Private Plugin on TRMNL and assigns it an `id`. Run `./bin/trmnlp pull` (or record the assigned `id:` in [`src/settings.yml`](src/settings.yml)) so future `push` commands update that same plugin instead of creating a new one.
+4. **Optional CI auto-deploy on `main`:** Once `id:` is committed in [`src/settings.yml`](src/settings.yml) and `TRMNL_API_KEY` is added under **Repository Settings → Secrets and variables → Actions**, uncomment the `push:` job in [`.github/workflows/trmnl.yml`](.github/workflows/trmnl.yml) to deploy automatically after `lint` and `test` pass.
+5. **Updating content without redeploying the plugin:** Changes pushed to [`data/content-bank.json`](data/content-bank.json) on `main` are deployed automatically by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) to `https://hossain-khan.github.io/trmnl-kids-worksheet/data/content-bank.json` and picked up by TRMNL on the next polling refresh.
 
 ## 📁 Project Structure
 
