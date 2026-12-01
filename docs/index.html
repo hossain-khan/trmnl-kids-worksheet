@@ -510,20 +510,30 @@
           label: "TRMNL X (Large)",
           width: 1040,
           height: 780,
+          pixelRatio: 1.8,
           classes: "screen--v2 screen--lg screen--4bit screen--fonts-trmnl"
         },
         og_png: {
           label: "TRMNL OG (Medium)",
           width: 800,
           height: 480,
+          pixelRatio: 1,
           classes: "screen--og_png screen--md screen--1bit screen--fonts-trmnl"
         },
         small: {
           label: "Small (screen--sm)",
           width: 800,
           height: 480,
+          pixelRatio: 1.75,
           classes: "screen--amazon_kindle_2024 screen--sm screen--4bit screen--fonts-trmnl"
         }
+      };
+
+      const MASHUP_CLASSES = {
+        full: "",
+        half_horizontal: "mashup mashup--1Tx1B",
+        half_vertical: "mashup mashup--1Lx1R",
+        quadrant: "mashup mashup--2x2"
       };
 
       const VIEW_LABELS = {
@@ -713,36 +723,63 @@
         );
       }
 
-      function computeDimensions(dev, view, portrait) {
-        const screenW = portrait ? dev.height : dev.width;
-        const screenH = portrait ? dev.width : dev.height;
-        let cropW = screenW;
-        let cropH = screenH;
-        if (view === "half_horizontal") cropH = Math.round(screenH / 2);
-        if (view === "half_vertical") cropW = Math.round(screenW / 2);
-        if (view === "quadrant") {
-          cropW = Math.round(screenW / 2);
-          cropH = Math.round(screenH / 2);
-        }
-        return { screenW: screenW, screenH: screenH, cropW: cropW, cropH: cropH };
+      function computeDimensions(dev, portrait) {
+        const cssW = portrait ? dev.height : dev.width;
+        const cssH = portrait ? dev.width : dev.height;
+        return {
+          screenW: Math.round(cssW * dev.pixelRatio),
+          screenH: Math.round(cssH * dev.pixelRatio)
+        };
       }
 
-      function applyScale(dims) {
-        const availableW = Math.max(240, bezelOuter.clientWidth - 32);
-        const maxH = 620;
-        const scale = Math.min(1, availableW / dims.cropW, maxH / dims.cropH);
-        scaler.style.width = Math.round(dims.cropW * scale) + "px";
-        scaler.style.height = Math.round(dims.cropH * scale) + "px";
+      function applyScale(dev, view, portrait) {
+        const doc = frame.contentDocument;
+        const dims = computeDimensions(dev, portrait);
         frame.style.width = dims.screenW + "px";
         frame.style.height = dims.screenH + "px";
-        frame.style.transform = "scale(" + scale.toFixed(4) + ")";
+
+        let targetLeft = 0;
+        let targetTop = 0;
+        let targetW = dims.screenW;
+        let targetH = dims.screenH;
+
+        if (doc) {
+          const screenEl = doc.querySelector(".screen");
+          const viewEl = doc.querySelector(".view");
+          if (view === "full" && screenEl) {
+            const sr = screenEl.getBoundingClientRect();
+            if (sr.width > 0 && sr.height > 0) {
+              targetLeft = sr.left;
+              targetTop = sr.top;
+              targetW = sr.width;
+              targetH = sr.height;
+            }
+          } else if (view !== "full" && viewEl) {
+            const vr = viewEl.getBoundingClientRect();
+            if (vr.width > 0 && vr.height > 0) {
+              const pad = Math.round(8 * dev.pixelRatio);
+              targetLeft = Math.max(0, vr.left - pad);
+              targetTop = Math.max(0, vr.top - pad);
+              targetW = Math.min(dims.screenW - targetLeft, vr.width + pad * 2);
+              targetH = Math.min(dims.screenH - targetTop, vr.height + pad * 2);
+            }
+          }
+        }
+
+        const availableW = Math.max(240, bezelOuter.clientWidth - 32);
+        const maxH = portrait ? 680 : 560;
+        const scale = Math.min(availableW / targetW, maxH / targetH);
+
+        scaler.style.width = Math.round(targetW * scale) + "px";
+        scaler.style.height = Math.round(targetH * scale) + "px";
+        frame.style.transform =
+          "scale(" + scale.toFixed(5) + ") translate(" + (-targetLeft).toFixed(2) + "px, " + (-targetTop).toFixed(2) + "px)";
       }
 
       function renderLive() {
         if (!frameReady) return;
         const state = getState();
         const dev = DEVICES[state.device] || DEVICES.v2;
-        const dims = computeDimensions(dev, state.view, state.portrait);
         const nowSec = Math.floor(Date.now() / 1000) + seedOffset * 60;
         const utcOffset = -new Date().getTimezoneOffset() * 60;
 
@@ -775,17 +812,28 @@
         const root = doc && doc.getElementById("trmnl-root");
         if (!root) return;
 
-        root.innerHTML =
-          '<div class="' + screenClasses + '">' +
-            '<div class="view view--' + state.view + '">' +
-              renderViewMarkup(state.view, data, state) +
-            "</div>" +
+        const mashupClass = MASHUP_CLASSES[state.view] || "";
+        const viewHtml =
+          '<div class="view view--' + state.view + '">' +
+            renderViewMarkup(state.view, data, state) +
           "</div>";
 
-        applyScale(dims);
+        const dims = computeDimensions(dev, state.portrait);
+        frame.style.width = dims.screenW + "px";
+        frame.style.height = dims.screenH + "px";
+
+        root.innerHTML =
+          '<div class="' + screenClasses + '">' +
+            (mashupClass ? '<div class="' + mashupClass + '">' + viewHtml + "</div>" : viewHtml) +
+          "</div>";
+
         if (typeof frame.contentWindow.terminalize === "function") {
           frame.contentWindow.terminalize();
         }
+        applyScale(dev, state.view, state.portrait);
+        requestAnimationFrame(function () {
+          applyScale(dev, state.view, state.portrait);
+        });
 
         stageLabel.textContent =
           dev.label + " \u00b7 " + VIEW_LABELS[state.view] +
@@ -840,12 +888,17 @@
         seedOffset += 1;
         renderLive();
       });
-      window.addEventListener("resize", function () {
+      function rescaleCurrent() {
         if (!frameReady) return;
         const state = getState();
         const dev = DEVICES[state.device] || DEVICES.v2;
-        applyScale(computeDimensions(dev, state.view, state.portrait));
-      });
+        applyScale(dev, state.view, state.portrait);
+      }
+
+      window.addEventListener("resize", rescaleCurrent);
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(rescaleCurrent).observe(bezelOuter);
+      }
 
       fetch("./data/content-bank.json")
         .then(function (res) {
