@@ -23,6 +23,17 @@ A calm, screen-free Montessori-inspired math practice board for **[TRMNL](https:
 | **Half Vertical** | **Quadrant** |
 | ![TRMNL X Half Vertical Preview](assets/demo/preview-x-half-vertical.png) | ![TRMNL X Quadrant Preview](assets/demo/preview-x-quadrant.png) |
 
+<details>
+<summary><b>TRMNL X Portrait</b> (<code>1404×1872</code>)</summary>
+
+| Full Layout | Half Horizontal |
+|---|---|
+| ![TRMNL X Portrait Full Layout Preview](assets/demo/preview-x-portrait-full.png) | ![TRMNL X Portrait Half Horizontal Preview](assets/demo/preview-x-portrait-half-horizontal.png) |
+| **Half Vertical** | **Quadrant** |
+| ![TRMNL X Portrait Half Vertical Preview](assets/demo/preview-x-portrait-half-vertical.png) | ![TRMNL X Portrait Quadrant Preview](assets/demo/preview-x-portrait-quadrant.png) |
+
+</details>
+
 ### Medium — TRMNL OG (`800×480` 1-bit, `screen--md`)
 
 | Full Layout | Half Horizontal |
