@@ -14,11 +14,11 @@
       <img class="image image--adaptive h--16 md:h--24 lg:h--44 w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
       {% endif %}
     {% else %}
-    <span class="label label--primary label--small md:label--base lg:label--xxlarge">{{ featured.topic_label | default: "Challenge" }}</span>
+    <span class="label label--primary label--small md:label--large lg:label--xxlarge">{{ featured.topic_label | default: "Challenge" }}</span>
     {% endif %}
 
     {% if featured.equation and featured.equation != "" %}
-    <span class="value value--small md:value--base lg:value--xlarge value--tnums" data-fit-value="true">
+    <span class="value value--small md:value--large lg:value--xlarge value--tnums" data-fit-value="true">
       {{ featured.equation }}
     </span>
     <span class="description md:description--base lg:description--xlarge" data-clamp="1">{{ featured.prompt }}</span>
@@ -26,7 +26,7 @@
     {% if featured.prompt.size > 45 %}
     <span class="title title--small md:title--base lg:title--xlarge" data-clamp="5">{{ featured.prompt }}</span>
     {% else %}
-    <span class="title title--small md:title--small lg:title--xxlarge" data-clamp="2">{{ featured.prompt }}</span>
+    <span class="title title--small md:title--base lg:title--xxlarge" data-clamp="2">{{ featured.prompt }}</span>
     {% endif %}
     {% endif %}
   </div>
