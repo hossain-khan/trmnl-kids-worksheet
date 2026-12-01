@@ -11,7 +11,7 @@ A calm, screen-free Montessori-inspired math practice board for **[TRMNL](https:
 - **Daily Fun Math Fact**: Kid-friendly number and geometry facts rotated once per local calendar day.
 - **Optional Subtle Answer Key**: Hidden by default to encourage conversation; toggleable in settings for independent self-checking.
 - **Responsive Across Small, Medium, and Large Devices**: Scales typography, spacing, and vector SVG visuals cleanly across **Small (`screen--sm`)**, **Medium / TRMNL OG (`screen--md`)**, and **Large / TRMNL X (`screen--lg`)** displays in landscape, portrait, and dark mode.
-- **Zero Setup Friction**: No API keys or accounts required — polls the repository's lightweight [`data/content-bank.json`](data/content-bank.json) with a built-in resilient fallback in [`src/transform.js`](src/transform.js).
+- **Zero Setup Friction**: No API keys or accounts required — polls the public GitHub Pages endpoint ([`data/content-bank.json`](https://hossain-khan.github.io/trmnl-kids-worksheet/data/content-bank.json), deployed via [`.github/workflows/pages.yml`](.github/workflows/pages.yml)) with a built-in resilient fallback in [`src/transform.js`](src/transform.js).
 
 ## 🖼️ Layout Previews
 

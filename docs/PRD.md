@@ -133,7 +133,7 @@ All views include:
 
 ### 7.1 Pipeline Overview
 ```text
-GitHub Raw JSON (data/content-bank.json)
+GitHub Pages JSON (https://hossain-khan.github.io/trmnl-kids-worksheet/data/content-bank.json)
         │  strategy: polling (GET, zero auth)
         ▼
 Serverless Transform (src/transform.js — Node 24, run(input))
@@ -220,4 +220,4 @@ Before any release or Recipe Directory submission:
   - Expand `data/content-bank.json` to 100+ fun math facts and 100+ illustrated word problems across K–2.
   - Add coin-counting visuals (optional US/Canadian/generic coin presets) and measurement ruler visuals for Grade 2.
 - **Milestone 3 — TRMNL Recipe Directory Launch:**
-  - Verify live GitHub Raw polling URL on `main`, generate final demo screenshots, and submit to TRMNL Recipes (`name <= 50 chars`, `description <= 35 chars`, `recipe_overview >= 100 words`, verified `author_bio`).
+  - Verify live GitHub Pages polling URL on `main`, generate final demo screenshots, and submit to TRMNL Recipes (`name <= 50 chars`, `description <= 35 chars`, `recipe_overview >= 100 words`, verified `author_bio`).

@@ -14,7 +14,7 @@ recipe_overview: |
 framework_version: latest
 strategy: polling
 refresh_interval: 60
-polling_url: "https://raw.githubusercontent.com/hossain-khan/trmnl-kids-worksheet/main/data/content-bank.json"
+polling_url: "https://hossain-khan.github.io/trmnl-kids-worksheet/data/content-bank.json"
 polling_verb: get
 polling_headers: ""
 polling_body: ""
@@ -31,7 +31,7 @@ custom_fields:
       A calm, screen-free Montessori-style math worksheet for Kindergarten through Grade 2 kids,
       featuring crisp visual puzzles, quick warm-up problems, and daily fun math facts.
     github_url: https://github.com/hossain-khan/trmnl-kids-worksheet
-    learn_more_url: https://github.com/hossain-khan/trmnl-kids-worksheet/blob/main/docs/PRD.md
+    learn_more_url: https://hossain-khan.github.io/trmnl-kids-worksheet/
 
   - keyname: grade_level
     field_type: select
