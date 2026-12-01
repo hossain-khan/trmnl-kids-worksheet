@@ -16,6 +16,15 @@ env:
   TRMNLP_IMAGE: trmnl/trmnlp:latest
 
 jobs:
+  correctness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test tests/correctness.test.cjs
+
   lint:
     runs-on: ubuntu-latest
     steps:

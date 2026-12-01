@@ -1,67 +1,271 @@
 {
-  "version": 1,
+  "version": 2,
   "fun_facts": [
-    { "id": "zero_roman", "text": "Zero is the only number that cannot be written in Roman numerals." },
-    { "id": "circle_sides", "text": "A circle has zero corners and zero straight sides — just one smooth curve!" },
-    { "id": "forty_alpha", "text": "The word FORTY is the only number whose letters are in alphabetical order." },
-    { "id": "honeycomb_hex", "text": "Honeybees build honeycombs with hexagons because 6-sided shapes fit with no gaps." },
-    { "id": "ten_fingers", "text": "We count in groups of 10 because humans have 10 fingers!" },
-    { "id": "even_plus_even", "text": "An even number plus an even number ALWAYS makes another even number." },
-    { "id": "odd_plus_odd", "text": "An odd number plus an odd number ALWAYS makes an even number!" },
-    { "id": "octopus_legs", "text": "An octopus has 8 arms, and 2 octopuses together have 16 arms." },
-    { "id": "spider_legs", "text": "Insects have 6 legs, while spiders have 8 legs — that is 2 more legs!" },
-    { "id": "triangle_strong", "text": "A triangle is the strongest shape in building bridges because it cannot squish flat." },
-    { "id": "square_rect", "text": "Every square is also a rectangle, because it has 4 square corners!" },
-    { "id": "clock_sixty", "text": "There are 60 minutes in 1 hour and 24 hours in 1 full day." },
-    { "id": "week_days", "text": "One week has 7 days, so 2 weeks always have 14 days." },
-    { "id": "year_months", "text": "A year has 12 months, and half a year is 6 months." },
-    { "id": "hundred_cent", "text": "The word century means 100 years, and 100 cents make 1 whole dollar." },
-    { "id": "skip_fives", "text": "Every number you say when skip counting by 5s ends in either 0 or 5!" },
-    { "id": "skip_tens", "text": "Skip counting by 10s only changes the tens digit — the ones digit stays the same." },
-    { "id": "add_order", "text": "When you add two numbers, switching their order always gives the exact same sum!" },
-    { "id": "zero_magic", "text": "Adding 0 to any number keeps it the same — zero is math's invisible helper." },
-    { "id": "dice_seven", "text": "Opposite sides on a standard number die always add up to 7." },
-    { "id": "snowflake_six", "text": "Real snowflakes almost always have 6 symmetrical points!" },
-    { "id": "starfish_five", "text": "Most sea stars have 5 arms — 3 sea stars together have 15 arms." },
-    { "id": "palindrome_11", "text": "Numbers like 11, 22, and 33 read the exact same forwards and backwards." },
-    { "id": "dozen_12", "text": "A dozen means 12, and half a dozen means 6!" }
+    {
+      "id": "zero_add",
+      "text": "Adding 0 to a number leaves it unchanged."
+    },
+    {
+      "id": "circle",
+      "text": "A circle has no corners and no straight sides."
+    },
+    {
+      "id": "even_sum",
+      "text": "The sum of two even whole numbers is even."
+    },
+    {
+      "id": "odd_sum",
+      "text": "The sum of two odd whole numbers is even."
+    },
+    {
+      "id": "square",
+      "text": "A square is a rectangle with four equal sides."
+    },
+    {
+      "id": "hour",
+      "text": "There are 60 minutes in 1 hour."
+    },
+    {
+      "id": "week",
+      "text": "There are 7 days in 1 week and 14 days in 2 weeks."
+    },
+    {
+      "id": "year",
+      "text": "There are 12 months in 1 year."
+    },
+    {
+      "id": "fives",
+      "text": "Starting at 0 and counting by 5 gives numbers ending in 0 or 5."
+    },
+    {
+      "id": "tens",
+      "text": "Adding 10 to a whole number keeps its ones digit the same."
+    },
+    {
+      "id": "add_order",
+      "text": "Changing the order of two numbers in addition keeps the sum the same."
+    },
+    {
+      "id": "dozen",
+      "text": "A dozen means 12, and half a dozen means 6."
+    }
   ],
   "word_problems": {
     "k": [
-      { "prompt": "Mia has 4 red apples and 3 green apples. How many apples in all?", "answer": "7" },
-      { "prompt": "Leo sees 6 ducks in a pond. 2 ducks fly away. How many ducks are left?", "answer": "4" },
-      { "prompt": "Sam has 5 toy cars and gets 4 more. How many toy cars does Sam have?", "answer": "9" },
-      { "prompt": "Ava picked 8 flowers and gave 3 to Mom. How many flowers are left?", "answer": "5" },
-      { "prompt": "There are 3 cats on a rug and 5 cats on a sofa. How many cats in all?", "answer": "8" },
-      { "prompt": "Noah had 7 grapes and ate 2 of them. How many grapes are left?", "answer": "5" },
-      { "prompt": "Zoe stacked 6 blue blocks and 4 yellow blocks. How many blocks in all?", "answer": "10" },
-      { "prompt": "Ben has 9 stickers and gives 4 to his friend. How many stickers are left?", "answer": "5" },
-      { "prompt": "2 birds sit on a branch. 6 more birds land. How many birds are there now?", "answer": "8" },
-      { "prompt": "Eli baked 10 cookies and shared 3. How many cookies are left?", "answer": "7" }
+      {
+        "type": "add",
+        "a": 4,
+        "b": 3,
+        "answer": "7",
+        "prompt": "Mia has 4 red blocks and 3 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 6,
+        "b": 2,
+        "answer": "4",
+        "prompt": "Leo has 6 stickers and gives away 2. How many stickers are left?"
+      },
+      {
+        "type": "add",
+        "a": 5,
+        "b": 4,
+        "answer": "9",
+        "prompt": "Mia has 5 red blocks and 4 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 8,
+        "b": 3,
+        "answer": "5",
+        "prompt": "Leo has 8 stickers and gives away 3. How many stickers are left?"
+      },
+      {
+        "type": "add",
+        "a": 3,
+        "b": 5,
+        "answer": "8",
+        "prompt": "Mia has 3 red blocks and 5 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 7,
+        "b": 2,
+        "answer": "5",
+        "prompt": "Leo has 7 stickers and gives away 2. How many stickers are left?"
+      },
+      {
+        "type": "add",
+        "a": 6,
+        "b": 4,
+        "answer": "10",
+        "prompt": "Mia has 6 red blocks and 4 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 9,
+        "b": 4,
+        "answer": "5",
+        "prompt": "Leo has 9 stickers and gives away 4. How many stickers are left?"
+      },
+      {
+        "type": "add",
+        "a": 2,
+        "b": 6,
+        "answer": "8",
+        "prompt": "Mia has 2 red blocks and 6 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 10,
+        "b": 3,
+        "answer": "7",
+        "prompt": "Leo has 10 stickers and gives away 3. How many stickers are left?"
+      }
     ],
     "g1": [
-      { "prompt": "Maya read 8 pages before dinner and 7 pages after. How many pages in all?", "answer": "15" },
-      { "prompt": "There are 16 crayons in a box. 7 are broken. How many are not broken?", "answer": "9" },
-      { "prompt": "Owen collected 9 shells on Monday and 5 more on Tuesday. How many shells total?", "answer": "14" },
-      { "prompt": "A bus had 18 kids on it. 6 kids got off at the park. How many stayed on?", "answer": "12" },
-      { "prompt": "Lily has 6 markers. She needs 14 for her class. How many more does she need?", "answer": "8" },
-      { "prompt": "Kai saw 12 squirrels in a tree and 5 on the grass. How many squirrels in all?", "answer": "17" },
-      { "prompt": "Nora picked 15 berries and ate 6 of them. How many berries are left?", "answer": "9" },
-      { "prompt": "There are 7 red balloons, 4 blue balloons, and 3 yellow ones. How many total?", "answer": "14" },
-      { "prompt": "Max scored 11 points in game one and 8 points in game two. What is his total?", "answer": "19" },
-      { "prompt": "A baker made 20 muffins and sold 9. How many muffins are left?", "answer": "11" }
+      {
+        "type": "add",
+        "a": 8,
+        "b": 7,
+        "answer": "15",
+        "prompt": "Mia has 8 red blocks and 7 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 16,
+        "b": 7,
+        "answer": "9",
+        "prompt": "Leo has 16 stickers and gives away 7. How many stickers are left?"
+      },
+      {
+        "type": "add",
+        "a": 9,
+        "b": 5,
+        "answer": "14",
+        "prompt": "Mia has 9 red blocks and 5 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 18,
+        "b": 6,
+        "answer": "12",
+        "prompt": "Leo has 18 stickers and gives away 6. How many stickers are left?"
+      },
+      {
+        "type": "missing",
+        "a": 6,
+        "b": 14,
+        "answer": "8",
+        "prompt": "Maya has 6 pencils and needs 14 in all. How many more pencils does she need?"
+      },
+      {
+        "type": "add",
+        "a": 12,
+        "b": 5,
+        "answer": "17",
+        "prompt": "Mia has 12 red blocks and 5 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 15,
+        "b": 6,
+        "answer": "9",
+        "prompt": "Leo has 15 stickers and gives away 6. How many stickers are left?"
+      },
+      {
+        "type": "add",
+        "a": 7,
+        "b": 7,
+        "answer": "14",
+        "prompt": "Mia has 7 red blocks and 7 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "add",
+        "a": 11,
+        "b": 8,
+        "answer": "19",
+        "prompt": "Mia has 11 red blocks and 8 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 20,
+        "b": 9,
+        "answer": "11",
+        "prompt": "Leo has 20 stickers and gives away 9. How many stickers are left?"
+      }
     ],
     "g2": [
-      { "prompt": "A library shelf has 34 storybooks and 25 science books. How many books in all?", "answer": "59" },
-      { "prompt": "Sofia had 62 stickers and gave 18 to her brother. How many stickers are left?", "answer": "44" },
-      { "prompt": "There are 4 bags with 5 oranges in each bag. How many oranges are there in all?", "answer": "20" },
-      { "prompt": "Liam walked 27 minutes in the morning and 16 in the afternoon. How many total?", "answer": "43" },
-      { "prompt": "A garden has 3 rows of 6 sunflowers. How many sunflowers are growing?", "answer": "18" },
-      { "prompt": "Chloe saved 45 dollars and earned 28 more. How many dollars does she have now?", "answer": "73" },
-      { "prompt": "A train carried 80 riders. 35 got off at the first stop. How many stayed on?", "answer": "45" },
-      { "prompt": "5 friends each brought 4 pencils to art club. How many pencils in all?", "answer": "20" },
-      { "prompt": "A puzzle has 90 pieces. Ethan placed 54 pieces. How many pieces are left?", "answer": "36" },
-      { "prompt": "A pet shop has 29 goldfish and 17 guppies. How many fish are in the tank?", "answer": "46" }
+      {
+        "type": "add",
+        "a": 34,
+        "b": 25,
+        "answer": "59",
+        "prompt": "Mia has 34 red blocks and 25 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 62,
+        "b": 18,
+        "answer": "44",
+        "prompt": "Leo has 62 stickers and gives away 18. How many stickers are left?"
+      },
+      {
+        "type": "multiply",
+        "a": 4,
+        "b": 5,
+        "answer": "20",
+        "prompt": "There are 4 bags with 5 blocks in each bag. How many blocks in all?"
+      },
+      {
+        "type": "add",
+        "a": 27,
+        "b": 16,
+        "answer": "43",
+        "prompt": "Mia has 27 red blocks and 16 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "multiply",
+        "a": 3,
+        "b": 6,
+        "answer": "18",
+        "prompt": "There are 3 bags with 6 blocks in each bag. How many blocks in all?"
+      },
+      {
+        "type": "add",
+        "a": 45,
+        "b": 28,
+        "answer": "73",
+        "prompt": "Mia has 45 red blocks and 28 blue blocks. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 80,
+        "b": 35,
+        "answer": "45",
+        "prompt": "Leo has 80 stickers and gives away 35. How many stickers are left?"
+      },
+      {
+        "type": "multiply",
+        "a": 5,
+        "b": 4,
+        "answer": "20",
+        "prompt": "There are 5 bags with 4 blocks in each bag. How many blocks in all?"
+      },
+      {
+        "type": "subtract",
+        "a": 90,
+        "b": 54,
+        "answer": "36",
+        "prompt": "Leo has 90 stickers and gives away 54. How many stickers are left?"
+      },
+      {
+        "type": "add",
+        "a": 29,
+        "b": 17,
+        "answer": "46",
+        "prompt": "Mia has 29 red blocks and 17 blue blocks. How many blocks in all?"
+      }
     ]
   }
 }
