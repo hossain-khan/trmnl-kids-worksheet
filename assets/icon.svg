@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="#FFFFFF" stroke="#000000" stroke-width="24"/>
+
+  <!-- Top-left: Plus (+) in solid black badge -->
+  <rect x="74" y="74" width="166" height="166" rx="38" fill="#000000"/>
+  <path d="M119 157H195M157 119V195" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Top-right: Minus (-) -->
+  <path d="M317 157H393" stroke="#000000" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Bottom-left: Multiply (x) -->
+  <path d="M127 325L187 385M187 325L127 385" stroke="#000000" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Bottom-right: Equals (=) in subtle bordered tile -->
+  <rect x="272" y="272" width="166" height="166" rx="38" fill="#F2F2F2"/>
+  <path d="M317 336H393M317 374H393" stroke="#000000" stroke-width="26" stroke-linecap="round"/>
+</svg>
