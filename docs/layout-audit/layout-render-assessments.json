@@ -3,7 +3,7 @@
   "title": "Kids Math Worksheet — Layout Render Audit",
   "subtitle": "5 variations × 4 devices × 2 orientations × 4 views = 160 renderings",
   "updated_at": "2026-12-16",
-  "audited_commit": "1529b2d",
+  "audited_commit": "3f6f048",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -80,56 +80,7 @@
       "description": "g2 add_sub with show_answers=true, show_fun_fact=false and child_name='Maya'."
     }
   },
-  "findings": {
-    "frame-under-scaled-layout": {
-      "severity": "warning",
-      "title": "TRMNL Frame content is under-scaled with excess whitespace",
-      "description": "On TRMNL Frame (2560×1440, color-6a, landscape and portrait), typography, inline SVG visuals, warm-ups, and title bar render at medium/OG scale in a small centered cluster, leaving most of the canvas blank across all 4 views and 5 scenarios.",
-      "fix": "Branch in Liquid on `trmnl.device.model == 'frame'` (or `trmnl.device.width > 1600`) in `src/shared.liquid` and all 4 view templates to step up title/value/description sizes, SVG `h--*` heights, and `gap--*` spacing for Frame; never use a `frame:` or `xl:` CSS prefix. Verify with `./bin/trmnlp test --report report && npm run layout:report`."
-    },
-    "empty-state-stale-grade-metadata": {
-      "severity": "warning",
-      "title": "Empty fallback state shows stale 'Grade 1' metadata",
-      "description": "When has_data is false, the fallback card renders 'Ready to Practice' but the title bar still shows 'Grade 1' from the `grade_label | default: \"Grade 1\"` fallback even though no worksheet data is loaded.",
-      "fix": "Guard `resolved_grade` and `resolved_instance` on `has_data` in `src/shared.liquid` so the fallback state omits grade/date metadata; verify with `./bin/trmnlp test --report report && npm run layout:report`."
-    },
-    "og-portrait-full-cramped-grid": {
-      "severity": "warning",
-      "title": "TRMNL OG portrait Full keeps a cramped two-column grid",
-      "description": "On OG portrait (480×800), `src/full.liquid` only stacks with `lg:portrait:grid--cols-1`, so the featured challenge and Quick Warm-Ups stay side-by-side; the QUICK WARM-UPS label wraps and warm-ups are squeezed/clamped (e.g. 'Half hour ...') while vertical space remains.",
-      "fix": "Add `portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1` to the Full view grid and tune stacked gaps/sizes for OG portrait; verify with `./bin/trmnlp test --report report && npm run layout:report`."
-    },
-    "og-portrait-half-horizontal-prompt-clamp": {
-      "severity": "warning",
-      "title": "TRMNL OG portrait Half Horizontal clamps featured prompts",
-      "description": "On OG portrait, Half Horizontal keeps its side-by-side blocks in a narrow slot, forcing short featured prompts to truncate with '...' ('What time does the c...', 'How many...', 'Find the missing...') and warm-ups to clamp ('Half hour ...') despite unused vertical height.",
-      "fix": "Stack or widen blocks for portrait (`portrait:flex--col`, `portrait:grid--cols-1 md:portrait:grid--cols-1`) and step down `portrait:title--*` or raise `data-clamp-portrait` in `src/half_horizontal.liquid`; verify with tests."
-    },
-    "og-portrait-half-vertical-truncation": {
-      "severity": "warning",
-      "title": "TRMNL OG portrait Half Vertical truncates prompts and warm-ups",
-      "description": "On OG portrait Half Vertical's narrow 50% column, prompts clamp early ('How many circles do you...', 'What time does the cloc...', 'Find the missing part ...') and compact warm-ups truncate ('Half hour aft...') although vertical space is unused.",
-      "fix": "Use portrait-specific typography in `src/half_vertical.liquid` and `src/shared.liquid` (`portrait:title--base`, `portrait:value--*`, larger `data-clamp-portrait` budget for the featured prompt, smaller warm-up title size) so prompts wrap completely; verify with tests."
-    },
-    "og-portrait-quadrant-prompt-clamp": {
-      "severity": "warning",
-      "title": "TRMNL OG portrait Quadrant clamps the equation prompt to one line",
-      "description": "When the featured challenge has an equation (e.g. the toggled Grade 2 number bond), `src/quadrant.liquid` renders the prompt as a `description` with `data-clamp=\"1\"`; on OG portrait it truncates to 'Find the missing part of this num...' despite free vertical space.",
-      "fix": "Increase the prompt clamp on portrait (`data-clamp=\"2\" data-clamp-lg=\"2\"` or `data-clamp-portrait=\"2\"`) and/or use `portrait:description--small` in `src/quadrant.liquid`; verify with tests."
-    },
-    "title-bar-truncation-narrow": {
-      "severity": "warning",
-      "title": "Title bar truncates or drops grade/date and long personalized titles on narrow slots",
-      "description": "Narrow slots (OG portrait Half Vertical, OG Half Vertical with 'Kindergarten · Nov 30', V2 portrait Half Vertical, and long child_name titles on OG portrait / V2 portrait Half Vertical) clip the `.title`/`.instance` text with '...' (e.g. 'Kids Math Workshe...', 'Maximilian Alexand...', 'Kindergarten · N...') or drop the grade/date instance.",
-      "fix": "In `src/shared.liquid`/title bar usage, shorten or hide non-essential `.instance` text on narrow portrait breakpoints (`md:portrait:*`, `lg:portrait:*`) and reduce title size for long `child_name` values so the board name stays readable; verify with tests."
-    },
-    "v2-landscape-half-horizontal-prompt-clamp": {
-      "severity": "warning",
-      "title": "TRMNL X landscape Half Horizontal clamps the featured prompt",
-      "description": "In `v2` landscape Half Horizontal, the featured prompt uses `lg:title--xxlarge` with `data-clamp=\"2\"` beside the SVG visual, truncating prompts like 'How many ci...' and 'Find the missing part of...' while vertical space below remains empty.",
-      "fix": "In `src/half_horizontal.liquid`, step the featured title down to `lg:title--xlarge` (or increase the landscape clamp budget to 3 lines) when a visual is present, and keep `w--min-0` on the text column; verify with tests."
-    }
-  },
+  "findings": {},
   "renderings": [
     {
       "id": "empty-og_png-landscape-full",
@@ -138,11 +89,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG landscape Full and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-og_png-landscape-half_horizontal",
@@ -151,11 +100,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG landscape Half Horizontal and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-og_png-landscape-half_vertical",
@@ -164,11 +111,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG landscape Half Vertical and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-og_png-landscape-quadrant",
@@ -179,7 +124,7 @@
       "image": "tests/images/empty-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Ready to Practice fallback centers cleanly in the quadrant with a title-only bar and no stale grade metadata."
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG landscape Quadrant."
     },
     {
       "id": "empty-og_png-portrait-full",
@@ -188,11 +133,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG portrait Full and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-og_png-portrait-half_horizontal",
@@ -201,11 +144,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG portrait Half Horizontal and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-og_png-portrait-half_vertical",
@@ -214,12 +155,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata",
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale 'Grade 1' and truncates 'Kids Math Workshe...' in the narrow OG portrait slot."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly; narrow portrait title bar shows the full board title with no stale Grade 1 metadata."
     },
     {
       "id": "empty-og_png-portrait-quadrant",
@@ -230,7 +168,7 @@
       "image": "tests/images/empty-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Ready to Practice fallback centers cleanly in the quadrant with a title-only bar and no stale grade metadata."
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG portrait Quadrant."
     },
     {
       "id": "empty-og_bwry-landscape-full",
@@ -239,11 +177,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG BWRY landscape Full and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-og_bwry-landscape-half_horizontal",
@@ -252,11 +188,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG BWRY landscape Half Horizontal and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-og_bwry-landscape-half_vertical",
@@ -265,11 +199,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG BWRY landscape Half Vertical and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-og_bwry-landscape-quadrant",
@@ -280,7 +212,7 @@
       "image": "tests/images/empty-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Ready to Practice fallback centers cleanly in the quadrant with a title-only bar and no stale grade metadata."
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG BWRY landscape Quadrant."
     },
     {
       "id": "empty-og_bwry-portrait-full",
@@ -289,11 +221,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG BWRY portrait Full and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-og_bwry-portrait-half_horizontal",
@@ -302,11 +232,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG BWRY portrait Half Horizontal and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-og_bwry-portrait-half_vertical",
@@ -315,12 +243,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata",
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale 'Grade 1' and truncates 'Kids Math Workshe...' in the narrow OG portrait slot."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly; narrow portrait title bar shows the full board title with no stale Grade 1 metadata."
     },
     {
       "id": "empty-og_bwry-portrait-quadrant",
@@ -331,7 +256,7 @@
       "image": "tests/images/empty-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Ready to Practice fallback centers cleanly in the quadrant with a title-only bar and no stale grade metadata."
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL OG BWRY portrait Quadrant."
     },
     {
       "id": "empty-v2-landscape-full",
@@ -340,11 +265,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL X landscape Full and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-v2-landscape-half_horizontal",
@@ -353,11 +276,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL X landscape Half Horizontal and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-v2-landscape-half_vertical",
@@ -366,11 +287,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL X landscape Half Vertical and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-v2-landscape-quadrant",
@@ -381,7 +300,7 @@
       "image": "tests/images/empty-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Ready to Practice fallback centers cleanly in the quadrant with a title-only bar and no stale grade metadata."
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL X landscape Quadrant."
     },
     {
       "id": "empty-v2-portrait-full",
@@ -390,11 +309,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL X portrait Full and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-v2-portrait-half_horizontal",
@@ -403,11 +320,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL X portrait Half Horizontal and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-v2-portrait-half_vertical",
@@ -416,11 +331,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback centers cleanly, but title bar shows stale default 'Grade 1' with no active worksheet data."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL X portrait Half Vertical and the title bar omits stale Grade 1/date metadata."
     },
     {
       "id": "empty-v2-portrait-quadrant",
@@ -431,7 +344,7 @@
       "image": "tests/images/empty-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Ready to Practice fallback centers cleanly in the quadrant with a title-only bar and no stale grade metadata."
+      "assessment": "Ready to Practice fallback centers cleanly in TRMNL X portrait Quadrant."
     },
     {
       "id": "empty-frame-landscape-full",
@@ -440,12 +353,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout",
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback is tiny in the center of the 2560×1440 Frame full canvas; title bar also shows stale 'Grade 1' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback is scaled for the 2560×1440 Frame Full with clear spacing with no stale Grade 1 metadata."
     },
     {
       "id": "empty-frame-landscape-half_horizontal",
@@ -454,12 +364,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout",
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback is tiny in the center of the 2560×1440 Frame half_horizontal canvas; title bar also shows stale 'Grade 1' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback is scaled for the 2560×1440 Frame Half Horizontal with clear spacing with no stale Grade 1 metadata."
     },
     {
       "id": "empty-frame-landscape-half_vertical",
@@ -468,12 +375,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout",
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback is tiny in the center of the 2560×1440 Frame half_vertical canvas; title bar also shows stale 'Grade 1' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback is scaled for the 2560×1440 Frame Half Vertical with clear spacing with no stale Grade 1 metadata."
     },
     {
       "id": "empty-frame-landscape-quadrant",
@@ -482,11 +386,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/empty-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Ready to Practice fallback is tiny in the center of the 2560×1440 Frame quadrant canvas."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback is scaled for the 2560×1440 Frame Quadrant with clear spacing."
     },
     {
       "id": "empty-frame-portrait-full",
@@ -495,12 +397,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout",
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback is tiny in the center of the 2560×1440 Frame full canvas; title bar also shows stale 'Grade 1' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback is scaled for the 2560×1440 Frame Full with clear spacing with no stale Grade 1 metadata."
     },
     {
       "id": "empty-frame-portrait-half_horizontal",
@@ -509,12 +408,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout",
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback is tiny in the center of the 2560×1440 Frame half_horizontal canvas; title bar also shows stale 'Grade 1' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback is scaled for the 2560×1440 Frame Half Horizontal with clear spacing with no stale Grade 1 metadata."
     },
     {
       "id": "empty-frame-portrait-half_vertical",
@@ -523,12 +419,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout",
-        "empty-state-stale-grade-metadata"
-      ],
-      "assessment": "Ready to Practice fallback is tiny in the center of the 2560×1440 Frame half_vertical canvas; title bar also shows stale 'Grade 1' metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback is scaled for the 2560×1440 Frame Half Vertical with clear spacing with no stale Grade 1 metadata."
     },
     {
       "id": "empty-frame-portrait-quadrant",
@@ -537,11 +430,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/empty-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Ready to Practice fallback is tiny in the center of the 2560×1440 Frame quadrant canvas."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ready to Practice fallback is scaled for the 2560×1440 Frame Quadrant with clear spacing."
     },
     {
       "id": "counting_k-og_png-landscape-full",
@@ -552,7 +443,7 @@
       "image": "tests/images/counting_k-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) landscape Full without overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Counting circles visual, prompt, 4 warm-ups and daily fact render cleanly with balanced spacing."
     },
     {
       "id": "counting_k-og_png-landscape-half_horizontal",
@@ -563,7 +454,7 @@
       "image": "tests/images/counting_k-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) landscape Half Horizontal with 3 warm-ups and no overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Counting circles visual, full prompt and 3 warm-ups fit the banner cleanly."
     },
     {
       "id": "counting_k-og_png-landscape-half_vertical",
@@ -572,11 +463,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/counting_k-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) landscape Half Vertical with featured challenge stacked over 3 warm-ups. Title bar clips the grade/date instance to 'Kindergarten · Nov...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG Half Vertical shows the full title with compact 'Kindergarten' grade instance; all 3 warm-ups fit without clipping."
     },
     {
       "id": "counting_k-og_png-landscape-quadrant",
@@ -587,7 +476,7 @@
       "image": "tests/images/counting_k-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) landscape Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Single counting challenge fills the flashcard cleanly."
     },
     {
       "id": "counting_k-og_png-portrait-full",
@@ -596,11 +485,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/counting_k-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-full-cramped-grid"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) portrait Full without overflow. The two-column grid stays side-by-side in portrait, wrapping 'QUICK WARM-UPS' and squeezing warm-ups."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Full stacks the counting visual, prompt, 4 warm-ups and fact vertically with no cramped grid or clamping."
     },
     {
       "id": "counting_k-og_png-portrait-half_horizontal",
@@ -609,11 +496,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/counting_k-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-horizontal-prompt-clamp"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) portrait Half Horizontal with 3 warm-ups and no overflow. Side-by-side blocks force the featured prompt to clamp to 'How many ci...' despite unused height."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Horizontal stacks the counting prompt above 3 compact warm-ups; full prompt and warm-ups display without ellipsis."
     },
     {
       "id": "counting_k-og_png-portrait-half_vertical",
@@ -622,12 +507,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/counting_k-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-vertical-truncation",
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) portrait Half Vertical with featured challenge stacked over 3 warm-ups. Narrow portrait column clamps the featured prompt to 'How many circles do you...' while vertical space remains unused. Title bar truncates to 'Kids Math Workshe...' and drops the grade/date instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Vertical uses portrait typography so the prompt and warm-ups wrap fully; title bar drops the instance cleanly."
     },
     {
       "id": "counting_k-og_png-portrait-quadrant",
@@ -638,7 +520,7 @@
       "image": "tests/images/counting_k-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) portrait Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Single counting challenge fills the flashcard cleanly."
     },
     {
       "id": "counting_k-og_bwry-landscape-full",
@@ -649,7 +531,7 @@
       "image": "tests/images/counting_k-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) landscape Full without overflow. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Counting circles visual, prompt, 4 warm-ups and daily fact render cleanly with balanced spacing; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "counting_k-og_bwry-landscape-half_horizontal",
@@ -660,7 +542,7 @@
       "image": "tests/images/counting_k-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) landscape Half Horizontal with 3 warm-ups and no overflow. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Counting circles visual, full prompt and 3 warm-ups fit the banner cleanly; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "counting_k-og_bwry-landscape-half_vertical",
@@ -669,11 +551,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/counting_k-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) landscape Half Vertical with featured challenge stacked over 3 warm-ups. Title bar clips the grade/date instance to 'Kindergarten · Nov...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG Half Vertical shows the full title with compact 'Kindergarten' grade instance; all 3 warm-ups fit without clipping."
     },
     {
       "id": "counting_k-og_bwry-landscape-quadrant",
@@ -684,7 +564,7 @@
       "image": "tests/images/counting_k-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) landscape Quadrant as a single featured flashcard. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Single counting challenge fills the flashcard cleanly; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "counting_k-og_bwry-portrait-full",
@@ -693,11 +573,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/counting_k-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-full-cramped-grid"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) portrait Full without overflow. The two-column grid stays side-by-side in portrait, wrapping 'QUICK WARM-UPS' and squeezing warm-ups."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Full stacks the counting visual, prompt, 4 warm-ups and fact vertically with no cramped grid or clamping."
     },
     {
       "id": "counting_k-og_bwry-portrait-half_horizontal",
@@ -706,11 +584,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/counting_k-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-horizontal-prompt-clamp"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) portrait Half Horizontal with 3 warm-ups and no overflow. Side-by-side blocks force the featured prompt to clamp to 'How many ci...' despite unused height."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Horizontal stacks the counting prompt above 3 compact warm-ups; full prompt and warm-ups display without ellipsis."
     },
     {
       "id": "counting_k-og_bwry-portrait-half_vertical",
@@ -719,12 +595,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/counting_k-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-vertical-truncation",
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) portrait Half Vertical with featured challenge stacked over 3 warm-ups. Narrow portrait column clamps the featured prompt to 'How many circles do you...' while vertical space remains unused. Title bar truncates to 'Kids Math Workshe...' and drops the grade/date instance."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Vertical uses portrait typography so the prompt and warm-ups wrap fully; title bar drops the instance cleanly."
     },
     {
       "id": "counting_k-og_bwry-portrait-quadrant",
@@ -735,7 +608,7 @@
       "image": "tests/images/counting_k-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) portrait Quadrant as a single featured flashcard. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Single counting challenge fills the flashcard cleanly; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "counting_k-v2-landscape-full",
@@ -746,7 +619,7 @@
       "image": "tests/images/counting_k-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL X landscape Full without overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Counting circles visual, prompt, 4 warm-ups and daily fact render cleanly with balanced spacing."
     },
     {
       "id": "counting_k-v2-landscape-half_horizontal",
@@ -755,11 +628,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/counting_k-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "v2-landscape-half-horizontal-prompt-clamp"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL X landscape Half Horizontal with 3 warm-ups and no overflow. Featured prompt truncates to 'How many ci...' beside the SVG visual with blank space below."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X Half Horizontal fits the full counting prompt beside the resized SVG visual with 3 warm-ups; no clamping."
     },
     {
       "id": "counting_k-v2-landscape-half_vertical",
@@ -770,7 +641,7 @@
       "image": "tests/images/counting_k-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL X landscape Half Vertical with featured challenge stacked over 3 warm-ups. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Counting circles visual, prompt and 3 warm-ups stack cleanly in the column."
     },
     {
       "id": "counting_k-v2-landscape-quadrant",
@@ -781,7 +652,7 @@
       "image": "tests/images/counting_k-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL X landscape Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Single counting challenge fills the flashcard cleanly."
     },
     {
       "id": "counting_k-v2-portrait-full",
@@ -792,7 +663,7 @@
       "image": "tests/images/counting_k-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL X portrait Full without overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Counting circles visual, prompt, 4 warm-ups and daily fact render cleanly with balanced spacing."
     },
     {
       "id": "counting_k-v2-portrait-half_horizontal",
@@ -803,7 +674,7 @@
       "image": "tests/images/counting_k-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL X portrait Half Horizontal with 3 warm-ups and no overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Counting circles visual, full prompt and 3 warm-ups fit the banner cleanly."
     },
     {
       "id": "counting_k-v2-portrait-half_vertical",
@@ -812,11 +683,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/counting_k-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL X portrait Half Vertical with featured challenge stacked over 3 warm-ups. Title bar clips the grade/date instance to 'Kindergarten · N...' in the narrow portrait slot."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X portrait Half Vertical shows the full prompt and warm-ups with compact 'Kindergarten' instance and readable title."
     },
     {
       "id": "counting_k-v2-portrait-quadrant",
@@ -827,7 +696,7 @@
       "image": "tests/images/counting_k-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact render on the TRMNL X portrait Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Single counting challenge fills the flashcard cleanly."
     },
     {
       "id": "counting_k-frame-landscape-full",
@@ -836,11 +705,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/counting_k-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact renders cleanly but tiny and centered on the 2560×1440 Frame full, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Kindergarten counting visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Full with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "counting_k-frame-landscape-half_horizontal",
@@ -849,11 +716,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/counting_k-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact renders cleanly but tiny and centered on the 2560×1440 Frame half_horizontal, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Kindergarten counting visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Half Horizontal with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "counting_k-frame-landscape-half_vertical",
@@ -862,11 +727,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/counting_k-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact renders cleanly but tiny and centered on the 2560×1440 Frame half_vertical, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Kindergarten counting visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Half Vertical with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "counting_k-frame-landscape-quadrant",
@@ -875,11 +738,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/counting_k-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact renders cleanly but tiny and centered on the 2560×1440 Frame quadrant, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Kindergarten counting visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Quadrant with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "counting_k-frame-portrait-full",
@@ -888,11 +749,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/counting_k-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact renders cleanly but tiny in the 1440×2560 Frame portrait full, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Kindergarten counting visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Full with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "counting_k-frame-portrait-half_horizontal",
@@ -901,11 +760,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/counting_k-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact renders cleanly but tiny in the 1440×2560 Frame portrait half_horizontal, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Kindergarten counting visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Half Horizontal with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "counting_k-frame-portrait-half_vertical",
@@ -914,11 +771,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/counting_k-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact renders cleanly but tiny in the 1440×2560 Frame portrait half_vertical, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Kindergarten counting visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Half Vertical with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "counting_k-frame-portrait-quadrant",
@@ -927,11 +782,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/counting_k-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Kindergarten circle-counting challenge, 4 warm-ups, and daily math fact renders cleanly but tiny in the 1440×2560 Frame portrait quadrant, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Kindergarten counting visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Quadrant with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "time_g1-og_png-landscape-full",
@@ -942,7 +795,7 @@
       "image": "tests/images/time_g1-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) landscape Full without overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Analog clock challenge, full prompt, 4 warm-ups and daily fact render cleanly."
     },
     {
       "id": "time_g1-og_png-landscape-half_horizontal",
@@ -953,7 +806,7 @@
       "image": "tests/images/time_g1-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) landscape Half Horizontal with 3 warm-ups and no overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Analog clock visual, prompt and 3 warm-ups fit the banner cleanly."
     },
     {
       "id": "time_g1-og_png-landscape-half_vertical",
@@ -964,7 +817,7 @@
       "image": "tests/images/time_g1-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) landscape Half Vertical with featured challenge stacked over 3 warm-ups. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Analog clock visual, prompt and 3 warm-ups stack cleanly."
     },
     {
       "id": "time_g1-og_png-landscape-quadrant",
@@ -975,7 +828,7 @@
       "image": "tests/images/time_g1-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) landscape Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Single clock challenge fills the flashcard cleanly."
     },
     {
       "id": "time_g1-og_png-portrait-full",
@@ -984,11 +837,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/time_g1-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-full-cramped-grid"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) portrait Full without overflow. The two-column grid stays side-by-side in portrait, wrapping 'QUICK WARM-UPS' and squeezing warm-ups down to 'Half hour ...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Full stacks the clock visual, prompt, 4 warm-ups and fact vertically; warm-ups display fully without 'Half hour ...' clamping."
     },
     {
       "id": "time_g1-og_png-portrait-half_horizontal",
@@ -997,11 +848,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/time_g1-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-horizontal-prompt-clamp"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) portrait Half Horizontal with 3 warm-ups and no overflow. Side-by-side blocks force the featured prompt to clamp to 'What time does the c...' despite unused height."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Horizontal stacks the clock prompt above 3 warm-ups; prompt and time drills display fully."
     },
     {
       "id": "time_g1-og_png-portrait-half_vertical",
@@ -1010,12 +859,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/time_g1-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-vertical-truncation",
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) portrait Half Vertical with featured challenge stacked over 3 warm-ups. Narrow portrait column clamps the featured prompt to 'What time does the cloc...' and Time warm-ups truncate to 'Half hour aft...' while vertical space remains unused. Title bar truncates to 'Kids Math Workshe...' and drops the grade/date instance in the narrow portrait slot."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Vertical uses portrait typography so the prompt and time warm-ups wrap to two lines fully; title bar drops the instance."
     },
     {
       "id": "time_g1-og_png-portrait-quadrant",
@@ -1026,7 +872,7 @@
       "image": "tests/images/time_g1-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG (Monochrome) portrait Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Single clock challenge fills the flashcard cleanly."
     },
     {
       "id": "time_g1-og_bwry-landscape-full",
@@ -1037,7 +883,7 @@
       "image": "tests/images/time_g1-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) landscape Full without overflow. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Analog clock challenge, full prompt, 4 warm-ups and daily fact render cleanly; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "time_g1-og_bwry-landscape-half_horizontal",
@@ -1048,7 +894,7 @@
       "image": "tests/images/time_g1-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) landscape Half Horizontal with 3 warm-ups and no overflow. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Analog clock visual, prompt and 3 warm-ups fit the banner cleanly; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "time_g1-og_bwry-landscape-half_vertical",
@@ -1059,7 +905,7 @@
       "image": "tests/images/time_g1-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) landscape Half Vertical with featured challenge stacked over 3 warm-ups. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Analog clock visual, prompt and 3 warm-ups stack cleanly; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "time_g1-og_bwry-landscape-quadrant",
@@ -1070,7 +916,7 @@
       "image": "tests/images/time_g1-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) landscape Quadrant as a single featured flashcard. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Single clock challenge fills the flashcard cleanly; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "time_g1-og_bwry-portrait-full",
@@ -1079,11 +925,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/time_g1-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-full-cramped-grid"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) portrait Full without overflow. The two-column grid stays side-by-side in portrait, wrapping 'QUICK WARM-UPS' and squeezing warm-ups down to 'Half hour ...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Full stacks the clock visual, prompt, 4 warm-ups and fact vertically; warm-ups display fully without 'Half hour ...' clamping."
     },
     {
       "id": "time_g1-og_bwry-portrait-half_horizontal",
@@ -1092,11 +936,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/time_g1-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-horizontal-prompt-clamp"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) portrait Half Horizontal with 3 warm-ups and no overflow. Side-by-side blocks force the featured prompt to clamp to 'What time does the c...' despite unused height."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Horizontal stacks the clock prompt above 3 warm-ups; prompt and time drills display fully."
     },
     {
       "id": "time_g1-og_bwry-portrait-half_vertical",
@@ -1105,12 +947,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/time_g1-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-vertical-truncation",
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) portrait Half Vertical with featured challenge stacked over 3 warm-ups. Narrow portrait column clamps the featured prompt to 'What time does the cloc...' and Time warm-ups truncate to 'Half hour aft...' while vertical space remains unused. Title bar truncates to 'Kids Math Workshe...' and drops the grade/date instance in the narrow portrait slot."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Vertical uses portrait typography so the prompt and time warm-ups wrap to two lines fully; title bar drops the instance."
     },
     {
       "id": "time_g1-og_bwry-portrait-quadrant",
@@ -1121,7 +960,7 @@
       "image": "tests/images/time_g1-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL OG Color (BWRY) portrait Quadrant as a single featured flashcard. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Single clock challenge fills the flashcard cleanly; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "time_g1-v2-landscape-full",
@@ -1132,7 +971,7 @@
       "image": "tests/images/time_g1-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL X landscape Full without overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Analog clock challenge, full prompt, 4 warm-ups and daily fact render cleanly."
     },
     {
       "id": "time_g1-v2-landscape-half_horizontal",
@@ -1143,7 +982,7 @@
       "image": "tests/images/time_g1-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL X landscape Half Horizontal with 3 warm-ups and no overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Analog clock visual, prompt and 3 warm-ups fit the banner cleanly."
     },
     {
       "id": "time_g1-v2-landscape-half_vertical",
@@ -1154,7 +993,7 @@
       "image": "tests/images/time_g1-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL X landscape Half Vertical with featured challenge stacked over 3 warm-ups. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Analog clock visual, prompt and 3 warm-ups stack cleanly."
     },
     {
       "id": "time_g1-v2-landscape-quadrant",
@@ -1165,7 +1004,7 @@
       "image": "tests/images/time_g1-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL X landscape Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Single clock challenge fills the flashcard cleanly."
     },
     {
       "id": "time_g1-v2-portrait-full",
@@ -1176,7 +1015,7 @@
       "image": "tests/images/time_g1-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL X portrait Full without overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Analog clock challenge, full prompt, 4 warm-ups and daily fact render cleanly."
     },
     {
       "id": "time_g1-v2-portrait-half_horizontal",
@@ -1187,7 +1026,7 @@
       "image": "tests/images/time_g1-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL X portrait Half Horizontal with 3 warm-ups and no overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Analog clock visual, prompt and 3 warm-ups fit the banner cleanly."
     },
     {
       "id": "time_g1-v2-portrait-half_vertical",
@@ -1198,7 +1037,7 @@
       "image": "tests/images/time_g1-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL X portrait Half Vertical with featured challenge stacked over 3 warm-ups. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Analog clock visual, prompt and 3 warm-ups stack cleanly."
     },
     {
       "id": "time_g1-v2-portrait-quadrant",
@@ -1209,7 +1048,7 @@
       "image": "tests/images/time_g1-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact render on the TRMNL X portrait Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Single clock challenge fills the flashcard cleanly."
     },
     {
       "id": "time_g1-frame-landscape-full",
@@ -1218,11 +1057,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/time_g1-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact renders cleanly but tiny and centered on the 2560×1440 Frame full, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 1 analog clock visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Full with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "time_g1-frame-landscape-half_horizontal",
@@ -1231,11 +1068,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/time_g1-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact renders cleanly but tiny and centered on the 2560×1440 Frame half_horizontal, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 1 analog clock visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Half Horizontal with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "time_g1-frame-landscape-half_vertical",
@@ -1244,11 +1079,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/time_g1-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact renders cleanly but tiny and centered on the 2560×1440 Frame half_vertical, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 1 analog clock visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Half Vertical with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "time_g1-frame-landscape-quadrant",
@@ -1257,11 +1090,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/time_g1-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact renders cleanly but tiny and centered on the 2560×1440 Frame quadrant, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 1 analog clock visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Quadrant with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "time_g1-frame-portrait-full",
@@ -1270,11 +1101,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/time_g1-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact renders cleanly but tiny in the 1440×2560 Frame portrait full, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 1 analog clock visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Full with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "time_g1-frame-portrait-half_horizontal",
@@ -1283,11 +1112,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/time_g1-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact renders cleanly but tiny in the 1440×2560 Frame portrait half_horizontal, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 1 analog clock visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Half Horizontal with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "time_g1-frame-portrait-half_vertical",
@@ -1296,11 +1123,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/time_g1-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact renders cleanly but tiny in the 1440×2560 Frame portrait half_vertical, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 1 analog clock visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Half Vertical with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "time_g1-frame-portrait-quadrant",
@@ -1309,11 +1134,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/time_g1-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 1 analog clock challenge, 4 warm-ups, and daily math fact renders cleanly but tiny in the 1440×2560 Frame portrait quadrant, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 1 analog clock visual, prompt, warm-ups and fact scale cleanly on the 2560×1440 Frame Quadrant with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "long_text-og_png-landscape-full",
@@ -1324,7 +1147,7 @@
       "image": "tests/images/long_text-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG (Monochrome) landscape Full without overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Full word problem and long personalized title render cleanly in TRMNL OG landscape Full."
     },
     {
       "id": "long_text-og_png-landscape-half_horizontal",
@@ -1335,7 +1158,7 @@
       "image": "tests/images/long_text-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG (Monochrome) landscape Half Horizontal with 3 warm-ups and no overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Full word problem and long personalized title render cleanly in TRMNL OG landscape Half Horizontal."
     },
     {
       "id": "long_text-og_png-landscape-half_vertical",
@@ -1344,11 +1167,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_text-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG (Monochrome) landscape Half Vertical with featured challenge stacked over 3 warm-ups. Title bar truncates the long title/instance to 'Maximilian Alexander III's Math Board Gr...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG Half Vertical shows compact title 'Maximilian's Board' with grade/date instance and wraps the long word problem fully."
     },
     {
       "id": "long_text-og_png-landscape-quadrant",
@@ -1359,7 +1180,7 @@
       "image": "tests/images/long_text-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG (Monochrome) landscape Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Full word problem and long personalized title render cleanly in TRMNL OG landscape Quadrant."
     },
     {
       "id": "long_text-og_png-portrait-full",
@@ -1368,12 +1189,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_text-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-full-cramped-grid",
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG (Monochrome) portrait Full without overflow. The two-column grid stays side-by-side in portrait, wrapping 'QUICK WARM-UPS' and squeezing warm-ups. Title bar truncates the long personalized title/instance ('Maximilian Alexand...' or '...Grade 1 · No...')."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG portrait Full shows the full 24-char personalized title with grade-only instance and the complete word problem; no truncation."
     },
     {
       "id": "long_text-og_png-portrait-half_horizontal",
@@ -1382,11 +1200,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG (Monochrome) portrait Half Horizontal with 3 warm-ups and no overflow. Title bar truncates the long personalized title/instance ('Maximilian Alexand...' or '...Grade 1 · No...')."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG portrait Half Horizontal shows the full 24-char personalized title with grade-only instance and the complete word problem; no truncation."
     },
     {
       "id": "long_text-og_png-portrait-half_vertical",
@@ -1395,11 +1211,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_text-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG (Monochrome) portrait Half Vertical with featured challenge stacked over 3 warm-ups. Title bar truncates the long personalized title/instance ('Maximilian Alexand...' or '...Grade 1 · No...')."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG portrait Half Vertical uses compact title 'Maximilian' and displays the full long word problem with no ellipsis."
     },
     {
       "id": "long_text-og_png-portrait-quadrant",
@@ -1408,11 +1222,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG (Monochrome) portrait Quadrant as a single featured flashcard. Title bar truncates the long personalized title/instance ('Maximilian Alexand...' or '...Grade 1 · No...')."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG portrait Quadrant uses compact title 'Maximilian' and displays the full long word problem with no ellipsis."
     },
     {
       "id": "long_text-og_bwry-landscape-full",
@@ -1423,7 +1235,7 @@
       "image": "tests/images/long_text-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG Color (BWRY) landscape Full without overflow. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Full word problem and long personalized title render cleanly in TRMNL OG BWRY landscape Full."
     },
     {
       "id": "long_text-og_bwry-landscape-half_horizontal",
@@ -1434,7 +1246,7 @@
       "image": "tests/images/long_text-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG Color (BWRY) landscape Half Horizontal with 3 warm-ups and no overflow. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Full word problem and long personalized title render cleanly in TRMNL OG BWRY landscape Half Horizontal."
     },
     {
       "id": "long_text-og_bwry-landscape-half_vertical",
@@ -1443,11 +1255,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_text-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG Color (BWRY) landscape Half Vertical with featured challenge stacked over 3 warm-ups. Title bar truncates the long title/instance to 'Maximilian Alexander III's Math Board Gr...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG Half Vertical shows compact title 'Maximilian's Board' with grade/date instance and wraps the long word problem fully."
     },
     {
       "id": "long_text-og_bwry-landscape-quadrant",
@@ -1458,7 +1268,7 @@
       "image": "tests/images/long_text-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG Color (BWRY) landscape Quadrant as a single featured flashcard. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Full word problem and long personalized title render cleanly in TRMNL OG BWRY landscape Quadrant."
     },
     {
       "id": "long_text-og_bwry-portrait-full",
@@ -1467,12 +1277,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_text-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-full-cramped-grid",
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG Color (BWRY) portrait Full without overflow. The two-column grid stays side-by-side in portrait, wrapping 'QUICK WARM-UPS' and squeezing warm-ups. Title bar truncates the long personalized title/instance ('Maximilian Alexand...' or '...Grade 1 · No...')."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY portrait Full shows the full 24-char personalized title with grade-only instance and the complete word problem; no truncation."
     },
     {
       "id": "long_text-og_bwry-portrait-half_horizontal",
@@ -1481,11 +1288,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG Color (BWRY) portrait Half Horizontal with 3 warm-ups and no overflow. Title bar truncates the long personalized title/instance ('Maximilian Alexand...' or '...Grade 1 · No...')."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY portrait Half Horizontal shows the full 24-char personalized title with grade-only instance and the complete word problem; no truncation."
     },
     {
       "id": "long_text-og_bwry-portrait-half_vertical",
@@ -1494,11 +1299,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_text-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG Color (BWRY) portrait Half Vertical with featured challenge stacked over 3 warm-ups. Title bar truncates the long personalized title/instance ('Maximilian Alexand...' or '...Grade 1 · No...')."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY portrait Half Vertical uses compact title 'Maximilian' and displays the full long word problem with no ellipsis."
     },
     {
       "id": "long_text-og_bwry-portrait-quadrant",
@@ -1507,11 +1310,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL OG Color (BWRY) portrait Quadrant as a single featured flashcard. Title bar truncates the long personalized title/instance ('Maximilian Alexand...' or '...Grade 1 · No...')."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY portrait Quadrant uses compact title 'Maximilian' and displays the full long word problem with no ellipsis."
     },
     {
       "id": "long_text-v2-landscape-full",
@@ -1522,7 +1323,7 @@
       "image": "tests/images/long_text-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL X landscape Full without overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "TRMNL X Full shows full personalized title and complete long word problem with balanced spacing."
     },
     {
       "id": "long_text-v2-landscape-half_horizontal",
@@ -1533,7 +1334,7 @@
       "image": "tests/images/long_text-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL X landscape Half Horizontal with 3 warm-ups and no overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "TRMNL X Half Horizontal shows full personalized title and complete long word problem with balanced spacing."
     },
     {
       "id": "long_text-v2-landscape-half_vertical",
@@ -1544,7 +1345,7 @@
       "image": "tests/images/long_text-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL X landscape Half Vertical with featured challenge stacked over 3 warm-ups. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "TRMNL X Half Vertical shows compact title 'Maximilian's Board' and the full long word problem without truncation."
     },
     {
       "id": "long_text-v2-landscape-quadrant",
@@ -1555,7 +1356,7 @@
       "image": "tests/images/long_text-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL X landscape Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "TRMNL X Quadrant shows compact title 'Maximilian's Board' and the full long word problem without truncation."
     },
     {
       "id": "long_text-v2-portrait-full",
@@ -1566,7 +1367,7 @@
       "image": "tests/images/long_text-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL X portrait Full without overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "TRMNL X Full shows full personalized title and complete long word problem with balanced spacing."
     },
     {
       "id": "long_text-v2-portrait-half_horizontal",
@@ -1577,7 +1378,7 @@
       "image": "tests/images/long_text-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL X portrait Half Horizontal with 3 warm-ups and no overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "TRMNL X Half Horizontal shows full personalized title and complete long word problem with balanced spacing."
     },
     {
       "id": "long_text-v2-portrait-half_vertical",
@@ -1586,11 +1387,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_text-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL X portrait Half Vertical with featured challenge stacked over 3 warm-ups. Title bar truncates the long title/instance to 'Maximilian Alexander III's Math Board Gr...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X Half Vertical shows compact title 'Maximilian's Board' and the full long word problem without truncation."
     },
     {
       "id": "long_text-v2-portrait-quadrant",
@@ -1601,7 +1400,7 @@
       "image": "tests/images/long_text-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title render on the TRMNL X portrait Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "TRMNL X Quadrant shows compact title 'Maximilian's Board' and the full long word problem without truncation."
     },
     {
       "id": "long_text-frame-landscape-full",
@@ -1610,11 +1409,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/long_text-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title renders cleanly but tiny and centered on the 2560×1440 Frame full, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long word problem, 4 warm-ups and full personalized title scale cleanly on the 2560×1440 Frame Full with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "long_text-frame-landscape-half_horizontal",
@@ -1623,11 +1420,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_text-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title renders cleanly but tiny and centered on the 2560×1440 Frame half_horizontal, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long word problem, 4 warm-ups and full personalized title scale cleanly on the 2560×1440 Frame Half Horizontal with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "long_text-frame-landscape-half_vertical",
@@ -1636,11 +1431,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_text-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title renders cleanly but tiny and centered on the 2560×1440 Frame half_vertical, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long word problem, 4 warm-ups and full personalized title scale cleanly on the 2560×1440 Frame Half Vertical with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "long_text-frame-landscape-quadrant",
@@ -1649,11 +1442,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/long_text-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title renders cleanly but tiny and centered on the 2560×1440 Frame quadrant, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long word problem, 4 warm-ups and full personalized title scale cleanly on the 2560×1440 Frame Quadrant with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "long_text-frame-portrait-full",
@@ -1662,11 +1453,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_text-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title renders cleanly but tiny in the 1440×2560 Frame portrait full, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long word problem, 4 warm-ups and full personalized title scale cleanly on the 2560×1440 Frame Full with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "long_text-frame-portrait-half_horizontal",
@@ -1675,11 +1464,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title renders cleanly but tiny in the 1440×2560 Frame portrait half_horizontal, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long word problem, 4 warm-ups and full personalized title scale cleanly on the 2560×1440 Frame Half Horizontal with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "long_text-frame-portrait-half_vertical",
@@ -1688,11 +1475,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_text-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title renders cleanly but tiny in the 1440×2560 Frame portrait half_vertical, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long word problem, 4 warm-ups and full personalized title scale cleanly on the 2560×1440 Frame Half Vertical with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "long_text-frame-portrait-quadrant",
@@ -1701,11 +1486,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "long missing-addend word problem, 4 warm-ups, and 24-char personalized title renders cleanly but tiny in the 1440×2560 Frame portrait quadrant, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long word problem, 4 warm-ups and full personalized title scale cleanly on the 2560×1440 Frame Quadrant with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "toggled-og_png-landscape-full",
@@ -1716,7 +1499,7 @@
       "image": "tests/images/toggled-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG (Monochrome) landscape Full without overflow with the answer strip visible and FACT hidden. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Number bond, big equation, 4 warm-ups, hidden FACT and answer strip render cleanly with Maya's title."
     },
     {
       "id": "toggled-og_png-landscape-half_horizontal",
@@ -1727,7 +1510,7 @@
       "image": "tests/images/toggled-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG (Monochrome) landscape Half Horizontal with 3 warm-ups and no overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Number bond prompt, equation and 3 warm-ups fit the banner cleanly; FACT hidden and answer strip limited to Full."
     },
     {
       "id": "toggled-og_png-landscape-half_vertical",
@@ -1738,7 +1521,7 @@
       "image": "tests/images/toggled-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG (Monochrome) landscape Half Vertical with featured challenge stacked over 3 warm-ups. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Number bond prompt, equation and 3 warm-ups stack cleanly with Maya's title."
     },
     {
       "id": "toggled-og_png-landscape-quadrant",
@@ -1749,7 +1532,7 @@
       "image": "tests/images/toggled-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG (Monochrome) landscape Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Number bond equation and full prompt fill the flashcard cleanly."
     },
     {
       "id": "toggled-og_png-portrait-full",
@@ -1758,11 +1541,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/toggled-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-full-cramped-grid"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG (Monochrome) portrait Full without overflow with the answer strip visible and FACT hidden. The two-column grid stays side-by-side in portrait, wrapping 'QUICK WARM-UPS' and squeezing warm-ups."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Full stacks the number bond, equation, 4 warm-ups, answer strip and Maya title; FACT hidden as configured."
     },
     {
       "id": "toggled-og_png-portrait-half_horizontal",
@@ -1771,11 +1552,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/toggled-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-horizontal-prompt-clamp"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG (Monochrome) portrait Half Horizontal with 3 warm-ups and no overflow. Side-by-side blocks force the featured prompt to clamp to 'Find the missing...' despite unused height."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Horizontal stacks the number bond prompt/equation above 3 warm-ups; full prompt fits without ellipsis."
     },
     {
       "id": "toggled-og_png-portrait-half_vertical",
@@ -1784,12 +1563,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/toggled-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-vertical-truncation",
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG (Monochrome) portrait Half Vertical with featured challenge stacked over 3 warm-ups. Narrow portrait column clamps the featured prompt to 'Find the missing part ...' while vertical space remains unused. Title fits but the grade/date instance is dropped in the narrow portrait half_vertical slot."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Vertical wraps the full number-bond prompt and fits warm-ups with Maya's Math Board title."
     },
     {
       "id": "toggled-og_png-portrait-quadrant",
@@ -1798,11 +1574,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/toggled-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-quadrant-prompt-clamp"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG (Monochrome) portrait Quadrant as a single featured flashcard. The quadrant description clamps to 'Find the missing part of this num...' on one line despite spare vertical space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Quadrant now shows the full two-line 'Find the missing part of this number bond!' description."
     },
     {
       "id": "toggled-og_bwry-landscape-full",
@@ -1813,7 +1587,7 @@
       "image": "tests/images/toggled-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG Color (BWRY) landscape Full without overflow with the answer strip visible and FACT hidden. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Number bond, big equation, 4 warm-ups, hidden FACT and answer strip render cleanly with Maya's title; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "toggled-og_bwry-landscape-half_horizontal",
@@ -1824,7 +1598,7 @@
       "image": "tests/images/toggled-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG Color (BWRY) landscape Half Horizontal with 3 warm-ups and no overflow. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Number bond prompt, equation and 3 warm-ups fit the banner cleanly; FACT hidden and answer strip limited to Full; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "toggled-og_bwry-landscape-half_vertical",
@@ -1835,7 +1609,7 @@
       "image": "tests/images/toggled-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG Color (BWRY) landscape Half Vertical with featured challenge stacked over 3 warm-ups. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Number bond prompt, equation and 3 warm-ups stack cleanly with Maya's title; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "toggled-og_bwry-landscape-quadrant",
@@ -1846,7 +1620,7 @@
       "image": "tests/images/toggled-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG Color (BWRY) landscape Quadrant as a single featured flashcard. BWRY color accents and monochrome adaptive SVG render with clear contrast and no clipping."
+      "assessment": "Number bond equation and full prompt fill the flashcard cleanly; BWRY color accents and monochrome SVG render with clear contrast;"
     },
     {
       "id": "toggled-og_bwry-portrait-full",
@@ -1855,11 +1629,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/toggled-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-full-cramped-grid"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG Color (BWRY) portrait Full without overflow with the answer strip visible and FACT hidden. The two-column grid stays side-by-side in portrait, wrapping 'QUICK WARM-UPS' and squeezing warm-ups."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Full stacks the number bond, equation, 4 warm-ups, answer strip and Maya title; FACT hidden as configured."
     },
     {
       "id": "toggled-og_bwry-portrait-half_horizontal",
@@ -1868,11 +1640,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/toggled-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-horizontal-prompt-clamp"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG Color (BWRY) portrait Half Horizontal with 3 warm-ups and no overflow. Side-by-side blocks force the featured prompt to clamp to 'Find the missing...' despite unused height."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Horizontal stacks the number bond prompt/equation above 3 warm-ups; full prompt fits without ellipsis."
     },
     {
       "id": "toggled-og_bwry-portrait-half_vertical",
@@ -1881,12 +1651,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/toggled-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-vertical-truncation",
-        "title-bar-truncation-narrow"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG Color (BWRY) portrait Half Vertical with featured challenge stacked over 3 warm-ups. Narrow portrait column clamps the featured prompt to 'Find the missing part ...' while vertical space remains unused. Title fits but the grade/date instance is dropped in the narrow portrait half_vertical slot."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Half Vertical wraps the full number-bond prompt and fits warm-ups with Maya's Math Board title."
     },
     {
       "id": "toggled-og_bwry-portrait-quadrant",
@@ -1895,11 +1662,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/toggled-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-quadrant-prompt-clamp"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL OG Color (BWRY) portrait Quadrant as a single featured flashcard. The quadrant description clamps to 'Find the missing part of this num...' on one line despite spare vertical space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "OG portrait Quadrant now shows the full two-line 'Find the missing part of this number bond!' description."
     },
     {
       "id": "toggled-v2-landscape-full",
@@ -1910,7 +1675,7 @@
       "image": "tests/images/toggled-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL X landscape Full without overflow with the answer strip visible and FACT hidden. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Number bond, big equation, 4 warm-ups, hidden FACT and answer strip render cleanly with Maya's title."
     },
     {
       "id": "toggled-v2-landscape-half_horizontal",
@@ -1919,11 +1684,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/toggled-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "v2-landscape-half-horizontal-prompt-clamp"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL X landscape Half Horizontal with 3 warm-ups and no overflow. Featured prompt truncates to 'Find the missing...' beside the SVG visual with blank space below."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X Half Horizontal fits the full number-bond prompt and equation beside the resized visual without clamping."
     },
     {
       "id": "toggled-v2-landscape-half_vertical",
@@ -1934,7 +1697,7 @@
       "image": "tests/images/toggled-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL X landscape Half Vertical with featured challenge stacked over 3 warm-ups. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Number bond prompt, equation and 3 warm-ups stack cleanly with Maya's title."
     },
     {
       "id": "toggled-v2-landscape-quadrant",
@@ -1945,7 +1708,7 @@
       "image": "tests/images/toggled-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL X landscape Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Number bond equation and full prompt fill the flashcard cleanly."
     },
     {
       "id": "toggled-v2-portrait-full",
@@ -1956,7 +1719,7 @@
       "image": "tests/images/toggled-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL X portrait Full without overflow with the answer strip visible and FACT hidden. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Number bond, big equation, 4 warm-ups, hidden FACT and answer strip render cleanly with Maya's title."
     },
     {
       "id": "toggled-v2-portrait-half_horizontal",
@@ -1967,7 +1730,7 @@
       "image": "tests/images/toggled-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL X portrait Half Horizontal with 3 warm-ups and no overflow. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Number bond prompt, equation and 3 warm-ups fit the banner cleanly; FACT hidden and answer strip limited to Full."
     },
     {
       "id": "toggled-v2-portrait-half_vertical",
@@ -1978,7 +1741,7 @@
       "image": "tests/images/toggled-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL X portrait Half Vertical with featured challenge stacked over 3 warm-ups. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Number bond prompt, equation and 3 warm-ups stack cleanly with Maya's title."
     },
     {
       "id": "toggled-v2-portrait-quadrant",
@@ -1989,7 +1752,7 @@
       "image": "tests/images/toggled-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title render on the TRMNL X portrait Quadrant as a single featured flashcard. Typography, adaptive SVG visual, and spacing scale cleanly with no clipping or overflow."
+      "assessment": "Number bond equation and full prompt fill the flashcard cleanly."
     },
     {
       "id": "toggled-frame-landscape-full",
@@ -1998,11 +1761,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/toggled-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title renders cleanly but tiny and centered on the 2560×1440 Frame full, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 2 number bond, equation, warm-ups and answer strip scale cleanly on the 2560×1440 Frame Full with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "toggled-frame-landscape-half_horizontal",
@@ -2011,11 +1772,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/toggled-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title renders cleanly but tiny and centered on the 2560×1440 Frame half_horizontal, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 2 number bond, equation, warm-ups and answer strip scale cleanly on the 2560×1440 Frame Half Horizontal with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "toggled-frame-landscape-half_vertical",
@@ -2024,11 +1783,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/toggled-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title renders cleanly but tiny and centered on the 2560×1440 Frame half_vertical, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 2 number bond, equation, warm-ups and answer strip scale cleanly on the 2560×1440 Frame Half Vertical with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "toggled-frame-landscape-quadrant",
@@ -2037,11 +1794,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/toggled-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title renders cleanly but tiny and centered on the 2560×1440 Frame quadrant, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 2 number bond, equation, warm-ups and answer strip scale cleanly on the 2560×1440 Frame Quadrant with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "toggled-frame-portrait-full",
@@ -2050,11 +1805,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/toggled-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title renders cleanly but tiny in the 1440×2560 Frame portrait full, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 2 number bond, equation, warm-ups and answer strip scale cleanly on the 2560×1440 Frame Full with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "toggled-frame-portrait-half_horizontal",
@@ -2063,11 +1816,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/toggled-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title renders cleanly but tiny in the 1440×2560 Frame portrait half_horizontal, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 2 number bond, equation, warm-ups and answer strip scale cleanly on the 2560×1440 Frame Half Horizontal with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "toggled-frame-portrait-half_vertical",
@@ -2076,11 +1827,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/toggled-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title renders cleanly but tiny in the 1440×2560 Frame portrait half_vertical, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 2 number bond, equation, warm-ups and answer strip scale cleanly on the 2560×1440 Frame Half Vertical with larger typography, SVG visuals, spacing and title bar; no clipping."
     },
     {
       "id": "toggled-frame-portrait-quadrant",
@@ -2089,11 +1838,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/toggled-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-under-scaled-layout"
-      ],
-      "assessment": "Grade 2 number bond with big equation, 4 warm-ups, hidden daily fact, answer strip (full only), and Maya title renders cleanly but tiny in the 1440×2560 Frame portrait quadrant, leaving most of the canvas blank."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Grade 2 number bond, equation, warm-ups and answer strip scale cleanly on the 2560×1440 Frame Quadrant with larger typography, SVG visuals, spacing and title bar; no clipping."
     }
   ]
 }
