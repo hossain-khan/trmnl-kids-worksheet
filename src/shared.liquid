@@ -10,6 +10,16 @@
 {% assign cf = trmnl.plugin_settings.custom_fields_values %}
 {% assign child_name = cf.child_name | strip %}
 
+{% assign is_frame = false %}
+{% if trmnl.device.model == 'frame' or trmnl.device.width >= 2000 or trmnl.device.height >= 2000 %}
+  {% assign is_frame = true %}
+{% endif %}
+
+{% assign is_narrow_panel = false %}
+{% if is_frame == false and trmnl.device.width <= 800 and trmnl.device.orientation == 'portrait' %}
+  {% assign is_narrow_panel = true %}
+{% endif %}
+
 {% assign raw_show_fact = cf.show_fun_fact %}
 {% if raw_show_fact == false or raw_show_fact == "false" %}
   {% assign show_fun_fact = false %}
@@ -26,15 +36,27 @@
 
 {% if child_name and child_name != "" %}
   {% assign resolved_title = child_name | append: "'s Math Board" %}
+  {% assign compact_name = child_name | split: " " | first %}
+  {% assign compact_title = compact_name | append: "'s Board" %}
+  {% assign narrow_title = compact_name %}
+  {% if compact_name.size > 12 %}
+    {% assign narrow_title = "Math Board" %}
+  {% endif %}
 {% else %}
   {% assign resolved_title = trmnl.plugin_settings.instance_name | default: "Kids Math Worksheet" %}
+  {% assign compact_title = resolved_title %}
+  {% assign narrow_title = resolved_title %}
 {% endif %}
 
-{% assign resolved_grade = grade_label | default: "Grade 1" %}
-{% if date_label and date_label != "" %}
-  {% assign resolved_instance = resolved_grade | append: " · " | append: date_label %}
-{% else %}
-  {% assign resolved_instance = resolved_grade %}
+{% assign resolved_grade = "" %}
+{% assign resolved_instance = "" %}
+{% if has_data %}
+  {% assign resolved_grade = grade_label | default: "Grade 1" %}
+  {% if date_label and date_label != "" %}
+    {% assign resolved_instance = resolved_grade | append: " · " | append: date_label %}
+  {% else %}
+    {% assign resolved_instance = resolved_grade %}
+  {% endif %}
 {% endif %}
 
 {%- capture svg_logo -%}
@@ -50,10 +72,10 @@
   <div class="meta">
     <span class="index">{{ index }}</span>
   </div>
-  <div class="content">
-    <span class="title title--small md:title--large lg:title--xxlarge" data-clamp="1" data-clamp-lg-portrait="2">{{ prompt }}</span>
+  <div class="content w--min-0">
+    <span class="title {% if is_frame %}title--xxlarge{% else %}title--small md:title--large lg:title--xxlarge{% endif %}" data-clamp="1" data-clamp-lg-portrait="2">{{ prompt }}</span>
     {% if topic and topic != "" %}
-    <span class="label label--small label--gray 1bit:text--black md:label--base lg:label--xlarge">{{ topic }}</span>
+    <span class="label {% if is_frame %}label--xlarge label--gray 1bit:text--black{% else %}label--small label--gray 1bit:text--black md:label--base lg:label--xlarge{% endif %}">{{ topic }}</span>
     {% endif %}
   </div>
 </div>
@@ -64,26 +86,26 @@
   <div class="meta">
     <span class="index">{{ index }}</span>
   </div>
-  <div class="content">
-    <span class="title title--small md:title--large lg:title--xxlarge" data-clamp="1" data-clamp-lg-portrait="2">{{ prompt }}</span>
+  <div class="content w--min-0">
+    <span class="title {% if is_frame %}title--xxlarge{% else %}title--small md:title--large md:portrait:title--base lg:title--xxlarge{% endif %}" data-clamp="1" data-clamp-portrait="2" data-clamp-md-portrait="2" data-clamp-lg-portrait="2">{{ prompt }}</span>
   </div>
 </div>
 {% endtemplate %}
 
 {% template error_state %}
-<div class="flex flex--col flex--center gap--small h--full text--center">
-  <span class="label label--inverted lg:label--large">KIDS MATH WORKSHEET</span>
-  <span class="title title--base lg:title--xlarge">Ready to Practice</span>
-  <span class="description lg:description--xlarge" data-clamp="2">Refresh the plugin to generate a fresh K-2 math board.</span>
+<div class="flex flex--col flex--center {% if is_frame %}gap--xxlarge{% else %}gap--small{% endif %} h--full text--center">
+  <span class="label label--inverted {% if is_frame %}label--xxlarge{% else %}lg:label--large{% endif %}">KIDS MATH WORKSHEET</span>
+  <span class="title {% if is_frame %}title--xxlarge{% else %}title--base lg:title--xlarge{% endif %}">Ready to Practice</span>
+  <span class="description {% if is_frame %}description--xxlarge{% else %}lg:description--xlarge{% endif %}" data-clamp="2">Refresh the plugin to generate a fresh K-2 math board.</span>
 </div>
 {% endtemplate %}
 
 {% template title_bar %}
 <div class="title_bar">
   <img class="image image--adaptive" src="{{ icon | default: 'https://trmnl.com/images/plugins/trmnl--render.svg' }}" alt="{{ title | default: 'Kids Math Worksheet' }}">
-  <span class="title">{{ title | default: "Kids Math Worksheet" }}</span>
+  <span class="title">{% if is_frame %}<span class="title--base">{{ title | default: "Kids Math Worksheet" }}</span>{% else %}{{ title | default: "Kids Math Worksheet" }}{% endif %}</span>
   {% if instance and instance != "" %}
-  <span class="instance">{{ instance }}</span>
+  <span class="instance {{ instance_class }}">{% if is_frame %}<span class="label--large">{{ instance }}</span>{% else %}{{ instance }}{% endif %}</span>
   {% endif %}
 </div>
 {% endtemplate %}

@@ -3,37 +3,44 @@
   Flashcard: Single Featured Challenge + Responsive Visual when applicable.
 {% endcomment %}
 
-<div class="layout layout--col layout--center gap--xsmall lg:gap--small">
+<div class="layout layout--col layout--center {% if is_frame %}gap--medium{% else %}gap--xsmall lg:gap--small{% endif %}">
   {% if has_data %}
 
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center w--full">
+  <div class="flex flex--col flex--center {% if is_frame %}gap--medium{% else %}gap--xsmall lg:gap--small{% endif %} text--center w--full w--max-full w--min-0">
     {% if featured.svg_data_uri and featured.svg_data_uri != "" %}
       {% if featured.is_wide_visual %}
-      <img class="image image--adaptive h--16 md:h--20 lg:h--36 w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
+      <img class="image image--adaptive {% if is_frame %}h--32{% else %}h--16 md:h--20 lg:h--36{% endif %} w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
       {% else %}
-      <img class="image image--adaptive h--16 md:h--24 lg:h--44 w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
+      <img class="image image--adaptive {% if is_frame %}h--36{% else %}h--16 md:h--24 lg:h--44{% endif %} w--auto w--max-full" src="{{ featured.svg_data_uri }}" alt="{{ featured.topic_label }}">
       {% endif %}
     {% else %}
-    <span class="label label--primary label--small md:label--large lg:label--xxlarge">{{ featured.topic_label | default: "Challenge" }}</span>
+    <span class="label label--primary {% if is_frame %}label--xxlarge{% else %}label--small md:label--large lg:label--xxlarge{% endif %}">{{ featured.topic_label | default: "Challenge" }}</span>
     {% endif %}
 
     {% if featured.equation and featured.equation != "" %}
-    <span class="value value--small md:value--large lg:value--xlarge value--tnums" data-fit-value="true">
+    <span class="value {% if is_frame %}value--xxlarge{% else %}value--small md:value--large lg:value--xlarge{% endif %} value--tnums" data-fit-value="true">
       {{ featured.equation }}
     </span>
-    <span class="description md:description--base lg:description--xlarge" data-clamp="1" data-clamp-lg="2">{{ featured.prompt }}</span>
+    <span class="description {% if is_frame %}description--xlarge{% else %}md:description--base lg:description--xlarge{% endif %}" data-clamp="1" data-clamp-portrait="2" data-clamp-md-portrait="2" data-clamp-lg="2">{{ featured.prompt }}</span>
     {% else %}
     {% if featured.prompt.size > 45 %}
-    <span class="title title--small md:title--base lg:title--xlarge" data-clamp="5">{{ featured.prompt }}</span>
+    <span class="title {% if is_frame %}title--xxlarge{% else %}title--small md:title--base lg:title--xlarge{% endif %}" data-clamp="5">{{ featured.prompt }}</span>
     {% else %}
-    <span class="title title--small md:title--base lg:title--xxlarge" data-clamp="2">{{ featured.prompt }}</span>
+    <span class="title {% if is_frame %}title--xxlarge{% else %}title--small md:title--base lg:title--xxlarge{% endif %}" data-clamp="2" data-clamp-portrait="4" data-clamp-md-portrait="4">{{ featured.prompt }}</span>
     {% endif %}
     {% endif %}
   </div>
 
   {% else %}
-    {% render "error_state" %}
+    {% render "error_state", is_frame: is_frame %}
   {% endif %}
 </div>
 
-{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title %}
+{% assign q_title = resolved_title %}
+{% if resolved_title.size > 22 and is_frame == false %}
+  {% assign q_title = compact_title %}
+  {% if is_narrow_panel %}
+    {% assign q_title = narrow_title %}
+  {% endif %}
+{% endif %}
+{% render "title_bar", icon: plugin_icon_data_uri, title: q_title, is_frame: is_frame %}
