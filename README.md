@@ -137,7 +137,26 @@ Requires Docker (recommended via [`bin/trmnlp`](bin/trmnlp)) or Ruby 4.0+ (`gem 
 
 # Render static HTML + PNG snapshots into _build/
 ./bin/trmnlp build --png
+
+# Refresh the layout gallery (tests/images/ + tests/LAYOUT_TESTS.md) from the test report
+npm run layout:report
+
+# Optional: tile 4 views per variation/device/orientation into _build/contact-sheets/
+npm run layout:sheets
+
+# Validate 100% screenshot coverage in docs/layout-audit/ and regenerate the HTML audit report
+npm run layout:audit
 ```
+
+## 🔎 Persistent Visual Layout Audit
+
+Every rendered scenario screenshot (`5 variations × 4 devices × 2 orientations × 4 views = 160 renderings`) is tracked in a persistent visual audit system:
+
+- **[`docs/layout-audit/layout-render-assessments.json`](docs/layout-audit/layout-render-assessments.json)** — source of truth with reusable findings (and Framework 3.4 fixes) plus a per-rendering status (`pass` / `warning` / `broken`) and assessment.
+- **[`docs/layout-audit/layout-audit-report.html`](docs/layout-audit/layout-audit-report.html)** — generated, filterable HTML report with findings catalog and click-to-zoom screenshots (do not hand-edit; `npm run layout:audit` regenerates and validates it).
+- **[`docs/layout-audit/README.md`](docs/layout-audit/README.md)** — audit rubric, status rules, schema, and copy-paste AI reviewer prompt.
+- **[`.claude/skills/trmnl-layout-audit/SKILL.md`](.claude/skills/trmnl-layout-audit/SKILL.md)** — invocable `trmnl-layout-audit` AI agent skill (`/trmnl-layout-audit`) that runs the full audit loop: lint → test → `layout:report` → `layout:sheets` → visually inspect every PNG → update JSON → `layout:audit`.
+- **[`tests/LAYOUT_TESTS.md`](tests/LAYOUT_TESTS.md)** — generated visual gallery of all scenario renders with pass/fail summaries.
 
 ## Correctness checks
 
@@ -163,9 +182,17 @@ Run `node --test tests/correctness.test.cjs` to verify the bounded question gene
 trmnl-kids-worksheet/
 ├── docs/
 │   ├── PRD.md                      # Detailed Product Requirements Document & curriculum spec
-│   └── CORRECTNESS.md              # Content & solver correctness contract
+│   ├── CORRECTNESS.md              # Content & solver correctness contract
+│   └── layout-audit/
+│       ├── layout-render-assessments.json  # JSON source of truth for per-screenshot visual audit & findings
+│       ├── layout-audit-report.html        # Generated self-contained HTML audit report (do not hand-edit)
+│       └── README.md                       # Audit rubric, workflow, schema & copy-paste AI reviewer prompt
 ├── data/
 │   └── content-bank.json           # Curated K-2 fun math facts & word problem bank (v2)
+├── scripts/
+│   ├── generate-layout-tests-md.js         # Builds tests/LAYOUT_TESTS.md & tests/images/ from report/report.json
+│   ├── generate-layout-audit-report.py     # Validates layout-render-assessments.json & generates HTML report
+│   └── generate-contact-sheets.py          # Optional Pillow helper to tile 4 views into _build/contact-sheets/
 ├── assets/
 │   ├── icon.svg                    # 512×512 vector app icon for publishing
 │   ├── icon.png                    # 512×512 raster app icon for publishing
@@ -179,7 +206,9 @@ trmnl-kids-worksheet/
 │   ├── half_vertical.liquid        # Stacked column card (sm / md / lg)
 │   └── quadrant.liquid             # Single featured flashcard (sm / md / lg)
 ├── tests/
-│   ├── plugin_spec.rb              # RSpec headless browser & transform unit tests
+│   ├── plugin_spec.rb              # RSpec headless browser, scenario gallery & transform unit tests
+│   ├── LAYOUT_TESTS.md             # Generated visual screenshot gallery
+│   ├── images/                     # Rendered scenario PNGs covered by the layout audit
 │   ├── correctness.test.cjs        # Node test suite for math solvers, facts & templates
 │   └── fixtures/                   # Reviewed facts & word-problem templates
 ├── bin/trmnlp                      # Official TRMNL CLI wrapper
